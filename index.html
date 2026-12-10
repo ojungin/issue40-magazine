@@ -1,40 +1,1615 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe6">
-  <meta name="description" content="40대 남성을 위한 현실 코디, 체형별 핏, 출근과 주말 스타일을 다루는 아날로그 패션 매거진 ISSUE 40.">
-  <title>ISSUE 40 — 옷을 입는 나이에 대하여</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISSUE 40 — 40대 남성을 위한 아날로그 패션 & 체형별 큐레이션 매거진</title>
+
+  <!-- Google Fonts: Playfair Display, Noto Serif KR, Noto Sans KR, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F1EA',
+            'paper-dark': '#EAE4D7',
+            ink: '#1A1918',
+            'ink-muted': '#57534E',
+            forest: '#2C3E35',
+            terracotta: '#A64B2A',
+            hairline: '#D5CFC4',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', '"Noto Serif KR"', 'serif'],
+            serif: ['"Noto Serif KR"', '"Playfair Display"', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Paper & Typography */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F4F1EA;
+      color: #1A1918;
+    }
+
+    body {
+      background-color: #F4F1EA;
+      color: #1A1918;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Analog Paper Noise Overlay */
+    .paper-grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Film Camera Tone & Vignette for Editorial Photos */
+    .film-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #262320;
+    }
+
+    .film-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 42px rgba(20, 15, 10, 0.35);
+      background: linear-gradient(180deg, rgba(244, 241, 234, 0.04) 0%, rgba(26, 25, 24, 0.14) 100%);
+    }
+
+    .film-photo {
+      filter: sepia(18%) contrast(1.06) saturate(0.86) brightness(0.96);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .group:hover .film-photo {
+      transform: scale(1.03);
+      filter: sepia(10%) contrast(1.08) saturate(0.95) brightness(1);
+    }
+
+    /* Editorial Drop Cap for Article Body */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 700;
+      font-size: 3.6rem;
+      line-height: 0.85;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: #A64B2A;
+    }
+
+    /* Vintage Double Border for Editor's Analog Note */
+    .analog-note-box {
+      border: 1px solid #1A1918;
+      outline: 1px solid #1A1918;
+      outline-offset: -5px;
+      background-color: #EFEAE0;
+    }
+
+    /* Hide Scrollbar for Horizontal Filter Strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle Fade In Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.35s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
-  <header class="masthead">
-    <a class="wordmark" href="./" aria-label="ISSUE 40 홈">ISSUE <span>40</span></a>
-    <p class="masthead-note">옷을 입는 나이에 대하여 · 서울, 2026</p>
-    <a class="about-link" href="#about">ABOUT</a>
+<body class="paper-grain min-h-screen flex flex-col selection:bg-terracotta selection:text-paper">
+
+  <!-- ===================================================================== -->
+  <!-- READING PROGRESS BAR (Visible only in Article Reader View)            -->
+  <!-- ===================================================================== -->
+  <div id="reading-progress-wrap" class="fixed top-0 left-0 right-0 h-1 bg-hairline z-50 hidden">
+    <div id="reading-progress-bar" class="h-full bg-terracotta w-0 transition-all duration-75"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP MASTHEAD (Magazine Header)                                        -->
+  <!-- ===================================================================== -->
+  <header id="magazine-header" class="border-b border-ink bg-paper">
+    <!-- Top Meta Bar -->
+    <div class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono tracking-wider text-ink-muted">
+        <div class="flex items-center gap-3">
+          <span class="font-semibold text-ink">VOL. 12 — DEC 2026</span>
+          <span class="hidden md:inline text-hairline">|</span>
+          <span class="hidden md:inline">DAILY 5 ISSUES · AI TREND + ANALOG CURATION</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="hidden sm:inline">2026.12.10 (THU)</span>
+          <button
+            id="open-scrap-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+            aria-label="스크랩함 열기"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>스크랩함</span>
+            <span id="scrap-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-terracotta text-paper">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Logo / Masthead -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 text-center">
+      <button type="button" onclick="showHomeView()" class="group inline-block text-center focus:outline-none">
+        <p class="font-mono text-[10px] sm:text-xs tracking-[0.28em] text-forest uppercase mb-1">
+          THE ANALOG MENSWEAR JOURNAL
+        </p>
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-ink leading-none">
+          ISSUE 40
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-sm font-serif text-ink-muted tracking-wide">
+          40대 남성을 위한 아날로그 패션 &amp; 체형별 큐레이션 매거진
+        </p>
+      </button>
+    </div>
+
+    <!-- Category Navigation Tabs -->
+    <nav class="border-t border-ink bg-paper sticky top-0 z-30" aria-label="카테고리 메뉴">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="category-tabs" class="flex items-center justify-start md:justify-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2.5">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </nav>
   </header>
-  <main>
-    <section class="cover">
-      <p class="eyebrow">THE MEN’S STYLE JOURNAL · VOL. 01</p>
-      <h1>잘 입는다는 건,<br><em>나답게 남는 일.</em></h1>
-      <p class="intro">유행을 쫓기보다 내 몸과 하루에 맞는 옷을 고릅니다.<br>40대의 옷장을 위한 현실적인 스타일 기록.</p>
-      <div class="cover-stamp">EST.<br>1995</div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW: MAGAZINE HOME                                              -->
+  <!-- ===================================================================== -->
+  <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- 1. HERO COVER STORY -->
+    <section id="hero-section" class="mb-10 pb-10 border-b border-ink">
+      <!-- Rendered via JS -->
     </section>
-    <section class="toolbar" aria-label="기사 분류">
-      <div class="filters" id="filters"></div>
-      <label class="search"><span>SEARCH</span><input id="search" type="search" placeholder="키워드 검색" aria-label="기사 검색"></label>
+
+    <!-- 2. INTERACTIVE FIT & TPO QUICK FILTER BAR -->
+    <section class="mb-10 bg-paper-dark/60 border border-ink p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-3 mb-4 border-b border-hairline">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2 h-2 bg-terracotta"></span>
+          <h2 class="font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase text-ink">
+            FIT &amp; TPO QUICK CURATION
+          </h2>
+          <span class="text-xs text-ink-muted hidden sm:inline">— 내 체형과 상황에 맞는 기사만 골라보세요</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="filter-result-count" class="font-mono text-xs text-forest font-medium">총 8편의 기사</span>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            onclick="resetAllFilters()"
+            class="hidden font-mono text-[11px] px-2.5 py-1 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors"
+          >
+            필터 초기화 ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FIT Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted w-24 shrink-0">
+            체형별 (FIT)
+          </span>
+          <div id="fit-filter-group" class="flex flex-wrap gap-1.5">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- TPO Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted w-24 shrink-0">
+            상황별 (TPO)
+          </span>
+          <div id="tpo-filter-group" class="flex flex-wrap gap-1.5">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Keyword Tag Banner (Shown when Trend Radar keyword is clicked) -->
+      <div id="active-keyword-banner" class="hidden mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-terracotta font-semibold">TREND FILTER:</span>
+          <span id="active-keyword-text" class="font-serif font-semibold text-ink"></span>
+        </div>
+        <button type="button" onclick="clearKeywordFilter()" class="font-mono text-[11px] underline text-ink-muted hover:text-ink">
+          키워드 해제
+        </button>
+      </div>
     </section>
-    <section class="section-heading"><div><p class="eyebrow">LATEST STORIES</p><h2>이번 호의 이야기</h2></div><p id="article-count" class="article-count"></p></section>
-    <section id="article-grid" class="article-grid" aria-live="polite"></section>
-    <section id="about" class="about">
-      <p class="eyebrow">A NOTE FROM THE EDITOR</p>
-      <h2>옷장 앞에서 망설이는<br>우리의 마음을 씁니다.</h2>
-      <p>ISSUE 40은 40대 남성의 체형과 생활을 기준으로 옷을 이야기하는 작은 온라인 매거진입니다. 매일의 옷차림에 쓸모 있는 조언, 오래 곁에 둘 물건, 시간이 만든 취향을 기록합니다.</p>
-      <p class="disclosure">일부 글에는 제휴 링크가 포함될 수 있으며, 구매가 발생하면 운영자가 수수료를 받을 수 있습니다.</p>
-    </section>
+
+    <!-- 3. MAIN CONTENT GRID + SIDEBAR TREND RADAR -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left/Main: Editorial Articles Grid (8 cols on desktop) -->
+      <section class="lg:col-span-8">
+        <div class="flex items-end justify-between pb-3 mb-6 border-b border-ink">
+          <div>
+            <p class="font-mono text-[11px] tracking-widest text-terracotta uppercase">TODAY'S 5 ISSUES &amp; ARCHIVE</p>
+            <h2 id="grid-section-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5">
+              오늘의 발행 기사
+            </h2>
+          </div>
+          <span class="font-mono text-[11px] text-ink-muted hidden sm:inline">08:00 · 11:00 · 14:00 · 18:00 · 21:00</span>
+        </div>
+
+        <!-- Articles Container -->
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden border border-hairline bg-paper-dark/40 p-10 text-center">
+          <p class="font-serif text-lg font-semibold text-ink mb-2">선택하신 조건에 맞는 기사가 아직 없습니다.</p>
+          <p class="text-sm text-ink-muted mb-5">다른 체형이나 상황 태그를 선택하거나 필터를 초기화해 보세요.</p>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="font-mono text-xs px-4 py-2.5 bg-ink text-paper hover:bg-terracotta transition-colors"
+          >
+            전체 기사 보기
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Weekly Trend Radar + Analog Editorial Box (4 cols on desktop) -->
+      <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-16">
+
+        <!-- Weekly 40s Men's Trend Radar -->
+        <div class="border border-ink bg-paper p-5">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-ink">
+            <div>
+              <p class="font-mono text-[10px] tracking-widest text-terracotta uppercase">YOUTUBE &amp; SEARCH DATA</p>
+              <h3 class="font-serif text-lg font-bold text-ink mt-0.5">주간 40대 트렌드 레이더</h3>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 bg-forest text-paper">TOP 5</span>
+          </div>
+          <p class="text-xs text-ink-muted mb-4 leading-relaxed">
+            최근 7일간 유튜브·검색량 급상승 키워드입니다. 키워드를 클릭하면 관련 기사로 즉시 필터링됩니다.
+          </p>
+          <div id="trend-radar-list" class="space-y-3.5">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Daily 5 Issues Publishing Schedule Box -->
+        <div class="border border-ink bg-paper-dark/50 p-5">
+          <p class="font-mono text-[10px] tracking-widest text-forest uppercase mb-1">EDITORIAL ROUTINE</p>
+          <h3 class="font-serif text-base font-bold text-ink mb-3">하루 5건, 아날로그 발행 시간표</h3>
+          <ul class="space-y-2 text-xs font-mono border-t border-hairline pt-3">
+            <li class="flex justify-between">
+              <span class="text-terracotta font-semibold">08:00 MAIN</span>
+              <span class="text-ink font-sans">출근길 트렌드 &amp; 커버스토리</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-ink font-semibold">11:00 BRIEF</span>
+              <span class="text-ink-muted font-sans">상황별 TPO 빠른 코디 가이드</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-terracotta font-semibold">14:00 MAIN</span>
+              <span class="text-ink font-sans">체형별 FIT LAB 심층 분석</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-ink font-semibold">18:00 BRIEF</span>
+              <span class="text-ink-muted font-sans">오늘의 브랜드 픽 (Brand Pick)</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-ink font-semibold">21:00 BRIEF</span>
+              <span class="text-ink-muted font-sans">40대 에디터의 아날로그 노트</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Analog Newsletter Subscription Box -->
+        <div class="analog-note-box p-6">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-terracotta uppercase mb-1">SUNDAY LETTER</p>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">일요일 아침의 종이 냄새</h3>
+          <p class="text-xs text-ink-muted leading-relaxed mb-4">
+            한 주간 가장 반응이 좋았던 40대 체형별 코디 5선과 에디터의 미공개 쇼핑 리스트를 매주 일요일 오전 8시에 보내드립니다.
+          </p>
+          <form id="newsletter-form" class="space-y-2.5">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="이메일 주소를 입력하세요"
+              class="w-full px-3 py-2.5 text-xs bg-paper border border-ink focus:outline-none focus:border-terracotta font-sans"
+            />
+            <button
+              type="submit"
+              class="w-full py-2.5 bg-ink text-paper font-mono text-xs tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
+            >
+              무료 뉴스레터 구독하기 →
+            </button>
+          </form>
+        </div>
+
+      </aside>
+    </div>
   </main>
-  <footer><a class="wordmark" href="./">ISSUE <span>40</span></a><span>GOOD CLOTHES, GOOD DAYS.</span></footer>
+
+  <!-- ===================================================================== -->
+  <!-- ARTICLE READER VIEW (Full-Page Editorial Reader)                      -->
+  <!-- ===================================================================== -->
+  <article id="reader-view" class="hidden flex-1 w-full bg-paper animate-fade-in">
+    <!-- Sticky Reader Top Bar -->
+    <div class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-ink">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="showHomeView()"
+          class="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink hover:text-terracotta transition-colors cursor-pointer"
+        >
+          <span>←</span>
+          <span>매거진 홈으로 돌아가기</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="reader-scrap-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-ink font-mono text-xs transition-colors cursor-pointer"
+          >
+            <!-- Dynamically updated -->
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Article Content Container -->
+    <div id="reader-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <!-- Rendered via JS -->
+    </div>
+  </article>
+
+  <!-- ===================================================================== -->
+  <!-- MAGAZINE FOOTER                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="mt-16 border-t-2 border-ink bg-paper-dark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-hairline">
+        <div>
+          <h4 class="font-display text-3xl font-extrabold text-ink">ISSUE 40</h4>
+          <p class="text-xs text-ink-muted mt-2 leading-relaxed">
+            AI 트렌드 데이터 분석과 40대 에디터의 아날로그 안목이 만나는 남성 패션 온라인 매거진. 유행을 맹목적으로 쫓지 않고, 내 체형에 맞는 단단한 멋을 기록합니다.
+          </p>
+        </div>
+        <div class="text-xs space-y-2">
+          <p class="font-mono font-semibold text-ink uppercase tracking-wider">SECTIONS</p>
+          <div class="grid grid-cols-2 gap-1.5 text-ink-muted">
+            <button type="button" onclick="selectCategoryFromFooter('COVER & TREND')" class="text-left hover:text-terracotta">COVER &amp; TREND</button>
+            <button type="button" onclick="selectCategoryFromFooter('FIT LAB')" class="text-left hover:text-terracotta">FIT LAB (체형별)</button>
+            <button type="button" onclick="selectCategoryFromFooter('TPO GUIDE')" class="text-left hover:text-terracotta">TPO GUIDE (상황별)</button>
+            <button type="button" onclick="selectCategoryFromFooter('BRAND PICK')" class="text-left hover:text-terracotta">BRAND PICK</button>
+            <button type="button" onclick="selectCategoryFromFooter('ANALOG NOTE')" class="text-left hover:text-terracotta">ANALOG NOTE</button>
+          </div>
+        </div>
+        <div class="text-xs space-y-2">
+          <p class="font-mono font-semibold text-ink uppercase tracking-wider">COLOPHON &amp; NOTICE</p>
+          <p class="text-ink-muted leading-relaxed">
+            본 매거진의 일부 추천 아이템 링크에는 무신사 큐레이터 및 쿠팡 파트너스 제휴 링크가 포함되어 있으며, 이를 통해 일정액의 수수료를 제공받을 수 있습니다.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
+        <span>© 2026 ISSUE 40 MAGAZINE. ALL RIGHTS RESERVED.</span>
+        <span>PRINTED DIGITALLY IN SEOUL · VOL. 12</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRAPBOOK MODAL (Saved Articles)                                      -->
+  <!-- ===================================================================== -->
+  <div id="scrap-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px]">
+    <div class="bg-paper border-2 border-ink w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl animate-fade-in">
+      <div class="px-5 py-4 border-b border-ink flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[10px] tracking-widest text-terracotta uppercase">MY ARCHIVE</p>
+          <h3 class="font-serif text-xl font-bold text-ink">스크랩한 기사 모아보기</h3>
+        </div>
+        <button
+          id="close-scrap-btn"
+          type="button"
+          class="w-8 h-8 flex items-center justify-center border border-ink text-ink hover:bg-ink hover:text-paper font-mono text-sm cursor-pointer"
+          aria-label="닫기"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="scrap-modal-list" class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (Replaces alert())                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 bg-ink text-paper border border-terracotta font-sans text-xs sm:text-sm shadow-xl"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. EDITORIAL DATA (8 Rich Korean Articles for 40s Men)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'ALL', label: 'ALL (전체)' },
+      { id: 'COVER & TREND', label: 'COVER & TREND (트렌드)' },
+      { id: 'FIT LAB', label: 'FIT LAB (체형별)' },
+      { id: 'TPO GUIDE', label: 'TPO GUIDE (상황별)' },
+      { id: 'BRAND PICK', label: 'BRAND PICK (브랜드)' },
+      { id: 'ANALOG NOTE', label: 'ANALOG NOTE (아날로그 노트)' },
+    ];
+
+    const FIT_OPTIONS = ['전체', '복부 커버형', '마른 체형', '건장·어깨 넓은형', '키 작남 비율형'];
+    const TPO_OPTIONS = ['전체', '출근·비즈캐주얼', '주말 가족 나들이', '경조사·동창회', '모임·데이트'];
+
+    const TREND_RADAR = [
+      { keyword: '발마칸 코트', growth: '+142%', percent: 100 },
+      { keyword: '바버 비데일', growth: '+98%', percent: 76 },
+      { keyword: '40대 비즈니스 캐주얼', growth: '+84%', percent: 65 },
+      { keyword: '셀비지 데님', growth: '+67%', percent: 52 },
+      { keyword: '세이코 빈티지', growth: '+53%', percent: 41 },
+    ];
+
+    const ARTICLES = [
+      {
+        id: 'art-01',
+        isHero: true,
+        type: 'MAIN EDITORIAL',
+        publishTime: '08:00',
+        date: '2026.12.10',
+        readTime: '5 MIN READ',
+        category: 'COVER & TREND',
+        fit: '복부 커버형',
+        tpo: '출근·비즈캐주얼',
+        keywords: ['발마칸 코트', '40대 비즈니스 캐주얼'],
+        title: '배가 조금 나와도 괜찮다: 40대 남자의 겨울 발마칸 코트 실루엣 공식',
+        subtitle: '허리선이 조이는 체스터필드 대신, 래글런 어깨와 자연스러운 A라인이 만드는 여유로운 품격',
+        summary: '40대에 접어들면 가장 먼저 고민되는 복부 라인. 억지로 숨기려다 어색한 오버핏을 입기보다, 클래식 발마칸 코트의 구조적 실루엣으로 시선을 분산시키는 3가지 공식을 정리했습니다.',
+        image: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=1200&q=80',
+        filmCaption: 'FILM TONE: KODAK PORTRA 400 · AI EDITORIAL LOOKBOOK #1201',
+        leadParagraph: '겨울 코트를 고를 때 40대 남성이 가장 흔히 저지르는 실수는 30대 초반에 입던 슬림핏 체스터필드 코트를 고집하는 것입니다. 단추를 잠갔을 때 복부 부위에 가로 주름이 잡히는 순간, 아무리 비싼 캐시미어 코트라도 옷이 작아 보이는 인상을 줍니다. 올겨울 유튜브와 검색량에서 142% 급상승한 발마칸(Balmacaan) 코트가 해답인 이유입니다.',
+        bodyParagraphs: [
+          '발마칸 코트의 핵심은 목선에서 소매로 자연스럽게 떨어지는 래글런(Raglan) 소매와 넉넉한 품입니다. 어깨 각이 인위적으로 잡히지 않아 상체의 두께감을 부드럽게 감싸주며, 무릎 아래로 내려오는 기장이 세로 실루엣을 강조해 복부로 향하는 시선을 자연스럽게 아래로 흘려보냅니다.',
+          '이너웨어는 코트와 비슷한 톤의 다크 차콜이나 네이비 터틀넥, 혹은 게이지가 얇은 메리노 울 니트를 매치하세요. 명도 대비가 큰 흰 티셔츠를 받쳐 입으면 배 부분에서 시선이 끊기지만, 톤온톤(Tone-on-Tone)으로 연결하면 키는 커 보이고 실루엣은 훨씬 단정해집니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '무릎을 살짝 덮는 기장(110~115cm) + 래글런 소매 + 싱글 히든 버튼 발마칸 코트',
+          avoidItem: '허리 라인이 강하게 들어간 더블 브레스티드 코트, 골반 위에서 끝나는 짧은 하프 코트',
+          colorTip: '다크 네이비·차콜 코트 안에 같은 계열의 어두운 니트를 입어 세로선을 유지할 것'
+        },
+        analogNote: '옷장에 10년째 걸려 있는 슬림핏 코트를 올해는 과감히 보내주었습니다. 나이가 들며 생긴 약간의 여유는 억지로 감추려 할수록 티가 납니다. 90년대 뽀빠이 잡지 속 중년 신사들처럼, 한 치수 넉넉한 발마칸 코트 주머니에 두 손을 찔러 넣고 걷는 뒷모습이 훨씬 멋스럽습니다.',
+        shopItems: [
+          {
+            brand: 'UNITED ARROWS',
+            name: '울 멜튼 래글런 발마칸 코트 (차콜)',
+            price: '480,000원대',
+            advice: '탄탄한 멜튼 울 소재라 배가 나와도 원단이 흐물거리지 않고 A라인을 유지합니다.',
+            platform: '무신사 / 편집숍 최저가 보기'
+          },
+          {
+            brand: 'UNIQLO U',
+            name: '메리노 울 블렌드 크루넥 니트 (다크 네이비)',
+            price: '49,900원',
+            advice: '코트 안에 입기 좋은 적당한 두께감. 복부 압박 없이 정사이즈 추천.',
+            platform: '쿠팡 / 공식몰 최저가 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-02',
+        isHero: false,
+        type: 'MAIN EDITORIAL',
+        publishTime: '14:00',
+        date: '2026.12.10',
+        readTime: '4 MIN READ',
+        category: 'FIT LAB',
+        fit: '마른 체형',
+        tpo: '주말 가족 나들이',
+        keywords: ['바버 비데일', '셀비지 데님'],
+        title: '왜소해 보이지 않는 40대 마른 체형의 레이어드: 바버 비데일 & 헤비 니트',
+        subtitle: '얇은 패딩 대신 왁스 재킷의 각진 질감과 굵은 케이블 니트로 상체 볼륨 채우기',
+        summary: '마른 체형의 40대는 자칫 추워 보이거나 힘이 없어 보이기 쉽습니다. 왁스 코튼의 단단한 텍스처를 가진 바버 비데일과 원턱 치노 팬츠로 균형 잡힌 주말 룩을 완성하세요.',
+        image: 'https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: FUJIFILM PRO 400H · AI EDITORIAL LOOKBOOK #1202',
+        leadParagraph: '체중이 잘 늘지 않는 마른 체형의 40대 남성은 겨울철 경량 패딩 하나만 걸치면 어깨가 좁아 보이고 인상이 날카로워지기 쉽습니다. 이때 필요한 것은 사이즈를 무작정 키우는 것이 아니라, 원단 자체에 두께감과 힘이 있는 아우터를 선택하는 전략입니다.',
+        bodyParagraphs: [
+          '영국 헤리티지 브랜드 바버(Barbour)의 비데일 왁스 재킷은 뻣뻣하면서도 묵직한 왁스 코튼 원단이 상체의 빈약한 윤곽을 단단하게 보완해 줍니다. 여기에 이너로 짜임이 굵은 오트밀 컬러의 피셔맨 니트나 브러시드 울 스웨터를 받쳐 입으면 상체 볼륨이 자연스럽게 살아납니다.',
+          '하의는 스키니나 슬림핏 데님 대신, 허벅지에 여유가 있는 스트레이트 셀비지 데님이나 투턱(Two-tuck) 코듀로이 팬츠를 매치하세요. 발끝에 뉴발란스 990 시리즈나 클락스 왈라비처럼 볼륨감 있는 신발을 두면 전체적인 무게 중심이 안정됩니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '어깨와 가슴에 적당한 여유가 있는 클래식 핏 바버 비데일(38~40 사이즈) + 헤비 게이지 니트',
+          avoidItem: '몸에 딱 붙는 슬림핏 패딩, 지나치게 얇고 흐르는 레이온 혼방 셔츠',
+          colorTip: '올리브 그린 아우터 + 아이보리/오트밀 니트 + 인디고 데님의 클래식 3색 조합'
+        },
+        analogNote: '바버 재킷을 처음 입었을 때의 그 특유의 묵직한 왁스 냄새와 바스락거림을 좋아합니다. 5년쯤 지나 소매 끝이 살짝 해질 때쯤 비로소 내 옷이 되는 아날로그적 매력. 마른 체형일수록 이런 단단한 옷이 사람의 분위기를 든든하게 지켜줍니다.',
+        shopItems: [
+          {
+            brand: 'BARBOUR',
+            name: '비데일(Bedale) 왁스 재킷 (세이지/올리브)',
+            price: '420,000원대',
+            advice: '마른 체형이라면 퀼팅 라이너를 추가 장착해 한겨울 볼륨감과 보온성을 동시에 챙기세요.',
+            platform: '무신사 최저가 보기'
+          },
+          {
+            brand: 'NEW BALANCE',
+            name: '993 메이드 인 USA (그레이)',
+            price: '299,000원대',
+            advice: '적당한 굽과 볼륨감이 마른 체형의 하체 안정감을 확실히 잡아줍니다.',
+            platform: '무신사 / 쿠팡 최저가 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-03',
+        isHero: false,
+        type: 'DAILY BRIEFING',
+        publishTime: '11:00',
+        date: '2026.12.10',
+        readTime: '3 MIN READ',
+        category: 'TPO GUIDE',
+        fit: '건장·어깨 넓은형',
+        tpo: '경조사·동창회',
+        keywords: ['40대 비즈니스 캐주얼', '발마칸 코트'],
+        title: '연말 동창회·결혼식, 정장은 부담스럽고 캐주얼은 가벼울 때: 네이비 블레이저 공식',
+        subtitle: '어깨가 넓은 체형일수록 패드 없는 언스트럭처드(Unstructured) 자켓을 고르세요',
+        summary: '40대 연말 모임에서 가장 실패 없는 조합은 네이비 울 블레이저와 그레이 울 팬츠입니다. 건장한 체형이 둔해 보이지 않도록 어깨 패드를 덜어낸 세퍼레이트 룩을 제안합니다.',
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: KODAK GOLD 200 · AI EDITORIAL LOOKBOOK #1203',
+        leadParagraph: '오랜만에 만나는 동창회나 주말 결혼식에서 풀 수트에 넥타이까지 매면 영업사원처럼 보이고, 그렇다고 패딩에 청바지를 입자니 성의가 없어 보입니다. 40대 남성의 가장 강력한 무기인 네이비 블레이저와 미디엄 그레이 울 팬츠의 세퍼레이트(Separate) 조합이 빛을 발하는 순간입니다.',
+        bodyParagraphs: [
+          '특히 어깨가 넓고 흉통이 발달한 건장한 체형이라면 두꺼운 어깨 패드가 들어간 정장 자켓은 피해야 합니다. 패드가 거의 없는 이탈리아식 언스트럭처드 블레이저나 니트 자켓을 선택하면 어깨선이 부드럽게 떨어져 훨씬 세련된 인상을 줍니다.',
+          '셔츠 대신 얇은 블랙 또는 차콜 하이게이지 터틀넥을 받쳐 입으면 포멀함과 여유로움을 동시에 잡을 수 있습니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '노패드(언스트럭처드) 네이비 울 블레이저 + 세미 와이드 그레이 플란넬 팬츠',
+          avoidItem: '광택이 강한 얇은 폴리에스터 정장, 발목이 꽉 끼는 스키니 슬랙스',
+          colorTip: '네이비(상) + 미디엄 그레이(하) + 블랙 페니 로퍼로 신뢰감 있는 톤 완성'
+        },
+        analogNote: '동창회에서 가장 멋져 보이는 친구는 비싼 명품 로고를 두른 친구가 아니라, 자기 몸에 딱 맞게 다려진 네이비 자켓을 편안하게 걸친 친구였습니다. 결국 40대의 멋은 힘 빼기에서 나옵니다.',
+        shopItems: [
+          {
+            brand: 'BEAMS PLUS',
+            name: '3버튼 울 플란넬 블레이저 (네이비)',
+            price: '390,000원대',
+            advice: '아메리칸 트래디셔널 핏으로 건장한 상체도 답답함 없이 깔끔하게 떨어집니다.',
+            platform: '무신사 최저가 보기'
+          },
+          {
+            brand: 'HARUTA / PARABOOT',
+            name: '클래식 블랙 페니 로퍼',
+            price: '120,000~550,000원대',
+            advice: '끈 묶을 필요 없이 편하면서도 격식을 챙기는 40대 필수 구두.',
+            platform: '쿠팡 / 무신사 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-04',
+        isHero: false,
+        type: 'DAILY BRIEFING',
+        publishTime: '18:00',
+        date: '2026.12.10',
+        readTime: '3 MIN READ',
+        category: 'BRAND PICK',
+        fit: '키 작남 비율형',
+        tpo: '출근·비즈캐주얼',
+        keywords: ['40대 비즈니스 캐주얼'],
+        title: '아크테릭스 대신 출근길에도 입는 고프코어: 40대를 위한 미니멀 쉘 자켓 3선',
+        subtitle: '허리선에서 깔끔하게 떨어지는 크롭 기장으로 다리가 길어 보이는 비율 연출',
+        summary: '등산복처럼 보이지 않으면서도 방풍과 스타일을 챙기는 미니멀 쉘 자켓. 키가 작거나 상체가 긴 체형에 최적화된 기장감과 컬러 매치 노하우를 소개합니다.',
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: CINESTILL 800T · AI EDITORIAL LOOKBOOK #1204',
+        leadParagraph: '아크테릭스 베타 자켓으로 촉발된 고프코어 열풍이 40대 직장인들의 출근길 풍경까지 바꾸어 놓았습니다. 하지만 원색 컬러나 지나치게 큰 로고는 오피스 룩에 이질감을 줍니다. 40대에게는 로고가 은은한 블랙이나 슬레이트 그레이 톤의 미니멀 쉘 자켓이 정답입니다.',
+        bodyParagraphs: [
+          '키가 작거나 다리 비율이 고민인 분들에게 쉘 자켓은 최고의 아이템입니다. 밑단 스트링(조임끈)을 살짝 조여 골반 위쪽에서 자연스럽게 블루종처럼 잡아주면, 허리선이 높아 보이면서 다리가 훨씬 길어 보이는 시각적 효과를 얻을 수 있습니다.',
+          '하의는 자켓과 같은 블랙이나 다크 그레이 톤의 테이퍼드 울 슬랙스를 매치해 시선이 끊어지지 않게 연결하세요.'
+        ],
+        stylingPoints: {
+          recommendedFit: '밑단 스트링 조절이 가능한 짧은 기장의 3레이어 쉘 자켓 + 9부~복숭아뼈 기장 슬랙스',
+          avoidItem: '형광색 배색이 들어간 아웃도어 자켓, 밑단이 엉덩이를 완전히 덮는 어정쩡한 기장',
+          colorTip: '올블랙 또는 차콜-블랙 모노톤으로 통일해 시크한 도시적 비율 완성'
+        },
+        analogNote: '비 오는 목요일 아침, 우산 없이도 빗방울을 툭툭 털어내며 지하철역으로 걸어 들어갈 때의 쾌적함. 기능성 옷도 미니멀하게 고르면 40대의 훌륭한 전투복이 됩니다.',
+        shopItems: [
+          {
+            brand: 'ARC\'TERYX',
+            name: '베타 자켓 (블랙 사파이어)',
+            price: '650,000원대',
+            advice: '유행을 타지 않는 정석. 스트링을 조여 입으면 키 작남 체형에 완벽한 비율.',
+            platform: '무신사 최저가 보기'
+          },
+          {
+            brand: 'PORTER',
+            name: '탱커 3WAY 브리프케이스 (블랙)',
+            price: '490,000원대',
+            advice: '쉘 자켓과 가장 궁합이 좋은 아날로그 나일론 백. 백팩과 토트 겸용.',
+            platform: '쿠팡 / 편집숍 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-05',
+        isHero: false,
+        type: 'DAILY BRIEFING',
+        publishTime: '21:00',
+        date: '2026.12.10',
+        readTime: '3 MIN READ',
+        category: 'ANALOG NOTE',
+        fit: '전체',
+        tpo: '모임·데이트',
+        keywords: ['세이코 빈티지'],
+        title: '스마트워치를 잠시 풀고: 40대 손목에 올리는 36mm 세이코 빈티지 드레스 워치',
+        subtitle: '알림이 울리지 않는 저녁 2시간, 얇은 가죽 스트랩이 주는 아날로그의 위안',
+        summary: '하루 종일 울리는 스마트워치 알림에서 벗어나, 저녁 모임만큼은 36mm 작은 다이얼의 기계식·쿼츠 빈티지 시계로 셔츠 소매 끝의 품격을 완성해 보세요.',
+        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: ILFORD HP5 PLUS · AI EDITORIAL LOOKBOOK #1205',
+        leadParagraph: '평일 낮 동안 우리 손목은 쉴 새 없이 진동하는 스마트워치가 점령하고 있습니다. 편리하지만, 셔츠 소매 끝으로 검은 사각형 액정이 툭 튀어나올 때마다 어딘가 낭만이 빠진 기분이 듭니다. 최근 40대 남성들 사이에서 36mm 전후의 작은 빈티지 드레스 워치 검색량이 53%나 늘어난 이유입니다.',
+        bodyParagraphs: [
+          '수천만 원대 스위스 명품 시계가 아니어도 충분합니다. 1980~90년대 감성을 복각한 세이코(Seiko) 프레사지나 돌체 라인, 혹은 빈티지 탱크 스타일의 사각 워치에 다크 브라운 악어 무늬 가죽 스트랩을 매치해 보세요. 얇은 두께 덕분에 니트나 셔츠 소매 안으로 매끄럽게 들어갑니다.',
+          '손목이 굵지 않은 한국인 40대 체형에는 42mm 이상의 큰 다이버 워치보다 34~38mm 사이즈가 훨씬 우아하고 지적인 인상을 줍니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '지름 34~38mm, 두께 10mm 이하의 슬림한 가죽 스트랩 드레스 워치',
+          avoidItem: '캐주얼 모임에 투박한 스포츠 밴드 그대로 착용하는 것',
+          colorTip: '구두와 벨트의 가죽 컬러(블랙 또는 다크 브라운)와 시계 스트랩 색상을 통일할 것'
+        },
+        analogNote: '저녁 9시, 스마트워치를 충전기에 올려두고 오래된 가죽 줄 시계를 차고 나서는 날이면 이상하게 발걸음이 느려집니다. 시간을 확인하는 행위가 단순한 효율이 아니라 작은 의식이 되는 순간입니다.',
+        shopItems: [
+          {
+            brand: 'SEIKO',
+            name: '에센셜 탱크 레트로 가죽 워치 (SWR049)',
+            price: '210,000원대',
+            advice: '부담 없는 가격으로 90년대 클래식 드레스 워치 감성을 완벽히 구현합니다.',
+            platform: '쿠팡 최저가 보기'
+          },
+          {
+            brand: 'SEIKO PRESAGE',
+            name: '칵테일 타임 오토매틱 (아이보리 다이얼)',
+            price: '540,000원대',
+            advice: '따뜻한 아이보리 다이얼이 겨울 울 니트와 환상적인 궁합을 이룹니다.',
+            platform: '무신사 / 공식몰 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-06',
+        isHero: false,
+        type: 'MAIN EDITORIAL',
+        publishTime: '08:00',
+        date: '2026.12.09',
+        readTime: '4 MIN READ',
+        category: 'FIT LAB',
+        fit: '복부 커버형',
+        tpo: '주말 가족 나들이',
+        keywords: ['셀비지 데님'],
+        title: '40대 청바지는 달라야 한다: 배가 편하면서도 다리가 곧아 보이는 원턱 셀비지 데님',
+        subtitle: '밑위가 짧은 로우라이즈는 이제 안녕, 배꼽 아래를 감싸는 미드~하이라이즈의 마법',
+        summary: '청바지만 입으면 배가 눌려 불편했던 40대를 위해. 허벅지와 밑위에 여유를 둔 원턱(One-tuck) 생지·셀비지 데님 선택법과 롤업 팁을 정리했습니다.',
+        image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: KODAK ULTRAMAX 400 · AI EDITORIAL LOOKBOOK #1206',
+        leadParagraph: '40대가 되어 청바지를 멀리하게 되는 가장 큰 이유는 불편함입니다. 밑위가 짧은 젊은 세대용 청바지는 배 아래로 흘러내리면서 뱃살을 더욱 도드라지게 만듭니다. 해답은 밑위가 넉넉한 미드~하이라이즈 스트레이트 핏, 특히 허리에 주름이 하나 잡힌 원턱(One-tuck) 데님에 있습니다.',
+        bodyParagraphs: [
+          '진한 인디고 컬러의 셀비지 데님은 워싱이 과한 청바지보다 훨씬 단정해 보여, 주말 가족 나들이는 물론 금요일 비즈니스 캐주얼로도 손색이 없습니다.',
+          '바지 밑단은 구두 위에 구겨지게 두기보다 3~4cm 너비로 딱 한 번만 깔끔하게 롤업(Turn-up)해 보세요. 셀비지 특유의 붉은 스티치 라인이 살짝 드러나며 아날로그 감성이 살아납니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '밑위 30cm 이상의 미드~하이라이즈 스트레이트 핏 + 진한 생지 인디고',
+          avoidItem: '과도한 디스트로이드(찢청), 허벅지 물빠짐이 심한 스키니 진',
+          colorTip: '진청 데님 + 브라운 스웨이드 처카 부츠 또는 화이트 레더 스니커즈'
+        },
+        analogNote: '입을수록 내 무릎과 주머니 모양대로 주름이 잡히는 셀비지 데님은, 빠르게 소비되고 버려지는 요즘 옷들 사이에서 유일하게 나와 함께 나이를 먹어가는 친구 같은 옷입니다.',
+        shopItems: [
+          {
+            brand: 'UNIQLO',
+            name: '셀비지 레귤러 핏 진 (다크 인디고)',
+            price: '59,900원',
+            advice: '입문용 셀비지 데님의 교과서. 가성비와 탄탄한 원단감이 압도적입니다.',
+            platform: '쿠팡 / 공식몰 보기'
+          },
+          {
+            brand: 'ORSLOW',
+            name: '105 스탠다드 셀비지 데님 (원워시)',
+            price: '320,000원대',
+            advice: '40대 아메카지·아날로그 마니아들이 최종 정착하는 완벽한 레귤러 실루엣.',
+            platform: '무신사 최저가 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-07',
+        isHero: false,
+        type: 'DAILY BRIEFING',
+        publishTime: '11:00',
+        date: '2026.12.09',
+        readTime: '3 MIN READ',
+        category: 'TPO GUIDE',
+        fit: '키 작남 비율형',
+        tpo: '모임·데이트',
+        keywords: ['바버 비데일', '40대 비즈니스 캐주얼'],
+        title: '아내와 오랜만의 저녁 외식: 꾸민 티 안 나게 멋스러운 브라운 스웨이드 블루종',
+        subtitle: '짧은 기장의 블루종과 아이보리 코듀로이 팬츠로 완성하는 따뜻한 겨울 저녁 룩',
+        summary: '정장은 너무 딱딱하고 패딩은 분위기가 깨지는 저녁 데이트. 부드러운 브라운 스웨이드 블루종으로 40대만의 온화하고 세련된 무드를 연출해 보세요.',
+        image: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: KODAK PORTRA 800 · AI EDITORIAL LOOKBOOK #1207',
+        leadParagraph: '결혼기념일이나 오랜만에 잡은 저녁 외식 자리에서 무엇을 입어야 할지 막막할 때가 많습니다. 이때 블랙 패딩 대신 따뜻한 브라운 톤의 스웨이드 블루종(발스타리노 스타일)을 꺼내 들면 분위기가 단번에 부드러워집니다.',
+        bodyParagraphs: [
+          '허리선에서 딱 떨어지는 블루종은 키가 작은 체형에게 황금 비율을 선사합니다. 이너로 크림색 얇은 니트를 입고 하의를 아이보리나 웜 베이지 코듀로이 팬츠로 연결하면, 레스토랑의 노란 조명 아래에서 가장 고급스러워 보이는 룩이 완성됩니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '골반 라인에 딱 맞는 짧은 기장의 스웨이드 블루종 + 세미 테이퍼드 코듀로이 팬츠',
+          avoidItem: '광택이 지나친 인조 가죽 라이더 자켓, 과한 프린팅 맨투맨',
+          colorTip: '다크 브라운 + 크림 아이보리 + 버건디 양말로 은은한 포인트'
+        },
+        analogNote: '가끔은 실용성보다 그날의 온도를 먼저 생각해 옷을 고르는 날이 필요합니다. 스웨이드의 보드라운 촉감은 차가운 12월 밤공기 속에서 묘한 여유를 만들어 줍니다.',
+        shopItems: [
+          {
+            brand: 'UNITED ARROWS',
+            name: '고트 스웨이드 블루종 (다크 브라운)',
+            price: '580,000원대',
+            advice: '부드러운 염소 스웨이드로 입자마자 몸에 감기는 착용감이 일품입니다.',
+            platform: '무신사 / 편집숍 보기'
+          }
+        ]
+      },
+      {
+        id: 'art-08',
+        isHero: false,
+        type: 'DAILY BRIEFING',
+        publishTime: '18:00',
+        date: '2026.12.08',
+        readTime: '3 MIN READ',
+        category: 'BRAND PICK',
+        fit: '건장·어깨 넓은형',
+        tpo: '주말 가족 나들이',
+        keywords: ['셀비지 데님', '발마칸 코트'],
+        title: '유니클로와 빔즈 사이: 40대 건장한 체형이 실패 없이 고르는 헤비웨이트 스웨트셔츠',
+        subtitle: '목이 늘어나지 않는 탄탄한 넥라인과 드롭 숄더가 아닌 레귤러 셋인 슬리브의 중요성',
+        summary: '어깨가 넓은 40대가 어설픈 오버핏 맨투맨을 입으면 상체가 지나치게 커 보입니다. 탄탄한 코튼과 정직한 어깨선으로 깔끔하게 떨어지는 브랜드별 스웨트셔츠를 비교했습니다.',
+        image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80',
+        filmCaption: 'FILM TONE: AGFA VISTA 400 · AI EDITORIAL LOOKBOOK #1208',
+        leadParagraph: '주말에 가장 손이 자주 가는 스웨트셔츠(맨투맨). 하지만 어깨가 넓고 가슴이 발달한 건장한 체형의 40대가 요즘 유행하는 과도한 드롭 숄더(어깨선이 아래로 처진 핏)를 입으면 자칫 덩치가 너무 커 보이거나 부해 보입니다.',
+        bodyParagraphs: [
+          '해답은 1990년대 아메리칸 빈티지 스타일의 정직한 셋인(Set-in) 슬리브와 500g 이상의 묵직한 헤비웨이트 코튼입니다. 안쪽에 얇은 옥스퍼드 셔츠나 흰색 크루넥 티셔츠의 목선만 1cm 정도 살짝 보이게 레이어드하면, 추리닝 느낌이 사라지고 깔끔한 프레피 무드가 살아납니다.'
+        ],
+        stylingPoints: {
+          recommendedFit: '어깨 봉제선이 본인의 어깨 끝에 맞는 레귤러~세미 루즈 핏 + 탄탄한 립(시보리)',
+          avoidItem: '원단이 얇아 가슴 라인이 비치는 맨투맨, 지나치게 큰 영문 그래픽 로고',
+          colorTip: '헤더 그레이(멜란지) 또는 오트밀 컬러가 40대 얼굴 톤을 가장 화사하게 밝혀줍니다.'
+        },
+        analogNote: '좋은 회색 맨투맨 한 장은 40대 주말의 8할을 책임집니다. 세탁기에 몇 번을 돌려도 목이 늘어나지 않는 묵직한 면의 질감은 언제나 믿음직스럽습니다.',
+        shopItems: [
+          {
+            brand: 'CHAMPION',
+            name: '리버스 위브(Reverse Weave) 크루넥 스웨트 (옥스퍼드 그레이)',
+            price: '119,000원대',
+            advice: '옆구리 립 패널 덕분에 건장한 체형도 활동성이 뛰어나고 형태가 무너지지 않습니다.',
+            platform: '무신사 최저가 보기'
+          },
+          {
+            brand: 'BEAMS',
+            name: '헤비웨이트 루즈 크루넥 스웨트셔츠',
+            price: '165,000원대',
+            advice: '일본 특유의 탄탄한 원단감과 깔끔한 넥라인이 돋보이는 데일리 아이템.',
+            platform: '무신사 / 편집숍 보기'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeCategory: 'ALL',
+      activeFit: '전체',
+      activeTpo: '전체',
+      activeKeyword: null,
+      currentArticleId: null,
+      scraps: loadScrapsFromStorage(),
+    };
+
+    function loadScrapsFromStorage() {
+      try {
+        const saved = localStorage.getItem('issue40_scraps');
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveScrapsToStorage() {
+      try {
+        localStorage.setItem('issue40_scraps', JSON.stringify(state.scraps));
+      } catch (e) {
+        // Ignore storage errors in restricted iframes
+      }
+    }
+
+    // =========================================================================
+    // 3. IMAGE FALLBACK HELPER (Guarantees zero broken images)
+    // =========================================================================
+    function handleImageError(imgEl, label) {
+      imgEl.onerror = null;
+      const safeLabel = encodeURIComponent(label || 'ISSUE 40 LOOKBOOK');
+      imgEl.src = `https://placehold.co/900x600/2C3E35/F4F1EA?text=${safeLabel}`;
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat.id}')"
+            class="shrink-0 px-3 py-1.5 font-mono text-xs tracking-wide transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-ink text-paper font-semibold'
+                : 'text-ink-muted hover:text-ink hover:bg-paper-dark'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFilterButtons() {
+      const fitContainer = document.getElementById('fit-filter-group');
+      fitContainer.innerHTML = FIT_OPTIONS.map((fit) => {
+        const isActive = state.activeFit === fit;
+        return `
+          <button
+            type="button"
+            onclick="setFit('${fit}')"
+            class="px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-forest text-paper border-forest font-medium'
+                : 'bg-paper text-ink border-hairline hover:border-ink'
+            }"
+          >
+            ${fit}
+          </button>
+        `;
+      }).join('');
+
+      const tpoContainer = document.getElementById('tpo-filter-group');
+      tpoContainer.innerHTML = TPO_OPTIONS.map((tpo) => {
+        const isActive = state.activeTpo === tpo;
+        return `
+          <button
+            type="button"
+            onclick="setTpo('${tpo}')"
+            class="px-2.5 py-1 text-xs font-sans border transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-terracotta text-paper border-terracotta font-medium'
+                : 'bg-paper text-ink border-hairline hover:border-ink'
+            }"
+          >
+            ${tpo}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHero() {
+      const hero = ARTICLES.find((a) => a.isHero) || ARTICLES[0];
+      const container = document.getElementById('hero-section');
+      const isScrapped = state.scraps.includes(hero.id);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <!-- Left: Film Frame Cover Photo -->
+          <div class="lg:col-span-7 group cursor-pointer" onclick="openArticle('${hero.id}')">
+            <div class="border border-ink p-2 bg-paper">
+              <div class="film-frame aspect-[16/10] w-full">
+                <img
+                  src="${hero.image}"
+                  alt="${hero.title}"
+                  onerror="handleImageError(this, 'ISSUE 40 COVER STORY')"
+                  class="film-photo w-full h-full object-cover"
+                />
+                <div class="absolute top-3 left-3 z-10 flex items-center gap-2">
+                  <span class="px-2.5 py-1 bg-terracotta text-paper font-mono text-[10px] font-semibold tracking-widest uppercase">
+                    COVER STORY
+                  </span>
+                  <span class="px-2 py-1 bg-ink/85 text-paper font-mono text-[10px]">
+                    ${hero.publishTime} 발행
+                  </span>
+                </div>
+              </div>
+              <div class="pt-2 flex items-center justify-between text-[10px] font-mono text-ink-muted">
+                <span>${hero.filmCaption}</span>
+                <span>P.01</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Headline & CTA -->
+          <div class="lg:col-span-5 flex flex-col justify-center">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-[11px] font-semibold text-terracotta tracking-wider uppercase">${hero.category}</span>
+              <span class="text-hairline">·</span>
+              <span class="px-2 py-0.5 bg-forest/10 text-forest border border-forest/30 text-[11px] font-medium">${hero.fit}</span>
+              <span class="px-2 py-0.5 bg-terracotta/10 text-terracotta border border-terracotta/30 text-[11px] font-medium">${hero.tpo}</span>
+            </div>
+
+            <h2
+              onclick="openArticle('${hero.id}')"
+              class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-snug hover:text-terracotta transition-colors cursor-pointer"
+            >
+              ${hero.title}
+            </h2>
+
+            <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed">
+              ${hero.summary}
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="openArticle('${hero.id}')"
+                class="px-5 py-2.5 bg-ink text-paper font-mono text-xs tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
+              >
+                커버스토리 읽기 →
+              </button>
+              <button
+                type="button"
+                onclick="toggleScrap('${hero.id}')"
+                class="px-3.5 py-2.5 border border-ink font-mono text-xs transition-colors cursor-pointer ${
+                  isScrapped ? 'bg-forest text-paper border-forest' : 'text-ink hover:bg-paper-dark'
+                }"
+              >
+                ${isScrapped ? '★ 스크랩됨' : '☆ 스크랩'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredArticles() {
+      return ARTICLES.filter((art) => {
+        if (state.activeCategory !== 'ALL' && art.category !== state.activeCategory) return false;
+        if (state.activeFit !== '전체' && art.fit !== '전체' && art.fit !== state.activeFit) return false;
+        if (state.activeTpo !== '전체' && art.tpo !== state.activeTpo) return false;
+        if (state.activeKeyword) {
+          const matchKeyword =
+            art.keywords.includes(state.activeKeyword) ||
+            art.title.includes(state.activeKeyword) ||
+            art.summary.includes(state.activeKeyword);
+          if (!matchKeyword) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderArticlesGrid() {
+      const filtered = getFilteredArticles();
+      const grid = document.getElementById('articles-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('filter-result-count');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const titleEl = document.getElementById('grid-section-title');
+      const keywordBanner = document.getElementById('active-keyword-banner');
+      const keywordText = document.getElementById('active-keyword-text');
+
+      countEl.textContent = `총 ${filtered.length}편의 기사`;
+
+      const hasActiveFilter =
+        state.activeCategory !== 'ALL' ||
+        state.activeFit !== '전체' ||
+        state.activeTpo !== '전체' ||
+        state.activeKeyword !== null;
+
+      resetBtn.classList.toggle('hidden', !hasActiveFilter);
+
+      if (state.activeKeyword) {
+        keywordBanner.classList.remove('hidden');
+        keywordText.textContent = `"${state.activeKeyword}" 관련 큐레이션 기사`;
+      } else {
+        keywordBanner.classList.add('hidden');
+      }
+
+      if (state.activeCategory !== 'ALL') {
+        titleEl.textContent = state.activeCategory;
+      } else if (hasActiveFilter) {
+        titleEl.textContent = '맞춤 필터링 결과';
+      } else {
+        titleEl.textContent = '오늘의 발행 기사 & 아카이브';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map((art) => {
+          const isMain = art.type === 'MAIN EDITORIAL';
+          const isScrapped = state.scraps.includes(art.id);
+
+          return `
+            <article class="group flex flex-col border-b border-hairline pb-7">
+              <!-- Card Image -->
+              <div class="border border-ink p-1.5 bg-paper mb-4 cursor-pointer" onclick="openArticle('${art.id}')">
+                <div class="film-frame aspect-[4/3] w-full">
+                  <img
+                    src="${art.image}"
+                    alt="${art.title}"
+                    loading="lazy"
+                    onerror="handleImageError(this, '${art.category}')"
+                    class="film-photo w-full h-full object-cover"
+                  />
+                  <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider ${
+                      isMain ? 'bg-terracotta text-paper' : 'bg-ink text-paper'
+                    }">
+                      ${art.type}
+                    </span>
+                  </div>
+                  <div class="absolute bottom-2 right-2 z-10 px-1.5 py-0.5 bg-paper/90 text-ink font-mono text-[10px] font-medium">
+                    ${art.date} · ${art.publishTime}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Meta Tags -->
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[11px] font-semibold text-forest">${art.category}</span>
+                  <span class="text-hairline">/</span>
+                  <span class="text-[11px] text-ink-muted">${art.fit}</span>
+                  <span class="text-hairline">·</span>
+                  <span class="text-[11px] text-ink-muted">${art.tpo}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="toggleScrap('${art.id}')"
+                  aria-label="기사 스크랩"
+                  class="shrink-0 p-1 text-ink-muted hover:text-terracotta transition-colors cursor-pointer"
+                  title="${isScrapped ? '스크랩 해제' : '스크랩하기'}"
+                >
+                  <svg class="w-4 h-4 ${isScrapped ? 'fill-terracotta text-terracotta' : 'fill-none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Title & Summary -->
+              <h3
+                onclick="openArticle('${art.id}')"
+                class="font-serif text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-terracotta transition-colors cursor-pointer mb-2"
+              >
+                ${art.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2 mb-4 flex-1">
+                ${art.summary}
+              </p>
+
+              <!-- Read More -->
+              <div class="flex items-center justify-between pt-2">
+                <button
+                  type="button"
+                  onclick="openArticle('${art.id}')"
+                  class="font-mono text-xs font-medium text-ink group-hover:text-terracotta transition-colors cursor-pointer"
+                >
+                  READ ISSUE →
+                </button>
+                <span class="font-mono text-[10px] text-ink-muted">${art.readTime}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderTrendRadar() {
+      const container = document.getElementById('trend-radar-list');
+      container.innerHTML = TREND_RADAR.map((item, idx) => {
+        const isActive = state.activeKeyword === item.keyword;
+        return `
+          <button
+            type="button"
+            onclick="selectTrendKeyword('${item.keyword}')"
+            class="w-full text-left group cursor-pointer p-2 -mx-2 transition-colors ${
+              isActive ? 'bg-paper-dark border-l-2 border-terracotta' : 'hover:bg-paper-dark/60'
+            }"
+          >
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold ${idx === 0 ? 'text-terracotta' : 'text-ink-muted'}">0${idx + 1}</span>
+                <span class="font-serif font-semibold text-ink group-hover:text-terracotta transition-colors">
+                  ${item.keyword}
+                </span>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-terracotta">${item.growth}</span>
+            </div>
+            <div class="w-full h-1.5 bg-hairline overflow-hidden">
+              <div
+                class="h-full ${idx === 0 ? 'bg-terracotta' : 'bg-forest'} transition-all duration-500"
+                style="width: ${item.percent}%"
+              ></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateScrapBadge() {
+      const badge = document.getElementById('scrap-count-badge');
+      badge.textContent = state.scraps.length;
+    }
+
+    // =========================================================================
+    // 6. ARTICLE READER VIEW
+    // =========================================================================
+    function openArticle(articleId) {
+      const art = ARTICLES.find((a) => a.id === articleId);
+      if (!art) return;
+
+      state.currentArticleId = articleId;
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('reader-view').classList.remove('hidden');
+      document.getElementById('reading-progress-wrap').classList.remove('hidden');
+
+      updateReaderScrapButton();
+
+      const relatedArticles = ARTICLES.filter((a) => a.id !== art.id).slice(0, 3);
+      const container = document.getElementById('reader-content');
+
+      container.innerHTML = `
+        <!-- Article Header -->
+        <header class="text-center pb-8 mb-8 border-b border-ink">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <span class="px-2.5 py-0.5 bg-terracotta text-paper font-mono text-[10px] font-semibold tracking-widest">
+              ${art.type}
+            </span>
+            <span class="font-mono text-xs font-semibold text-forest tracking-wider">
+              ${art.category}
+            </span>
+          </div>
+
+          <h1 class="font-serif text-2xl sm:text-4xl md:text-[42px] font-bold text-ink leading-tight tracking-tight mb-4">
+            ${art.title}
+          </h1>
+
+          <p class="font-serif text-sm sm:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto mb-6">
+            ${art.subtitle}
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-mono text-ink-muted">
+            <span>PUBLISHED ${art.date} · ${art.publishTime}</span>
+            <span class="hidden sm:inline">|</span>
+            <span>${art.readTime}</span>
+            <span class="hidden sm:inline">|</span>
+            <span class="text-forest font-sans font-medium">체형: ${art.fit}</span>
+            <span class="text-terracotta font-sans font-medium">상황: ${art.tpo}</span>
+          </div>
+        </header>
+
+        <!-- Film Frame Main Editorial Photo -->
+        <figure class="mb-10">
+          <div class="border border-ink p-2.5 bg-paper">
+            <div class="film-frame aspect-[16/10] w-full">
+              <img
+                src="${art.image}"
+                alt="${art.title}"
+                onerror="handleImageError(this, 'ISSUE 40 EDITORIAL')"
+                class="film-photo w-full h-full object-cover"
+              />
+            </div>
+            <figcaption class="pt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
+              <span>${art.filmCaption}</span>
+              <span>ARCHIVE NO. ${art.id.toUpperCase()}</span>
+            </figcaption>
+          </div>
+        </figure>
+
+        <!-- Article Body with Drop Cap -->
+        <div class="space-y-6 text-base sm:text-[17px] leading-[1.9] text-ink font-sans mb-10">
+          <p class="drop-cap">${art.leadParagraph}</p>
+          ${art.bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+        </div>
+
+        <!-- Structured Styling Guide Box -->
+        <section class="border border-ink bg-paper-dark/50 p-6 sm:p-7 mb-10">
+          <div class="flex items-center gap-2 pb-3 mb-4 border-b border-ink">
+            <span class="w-2 h-2 bg-forest"></span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink">
+              체형별·상황별 스타일링 핵심 포인트
+            </h2>
+          </div>
+          <dl class="space-y-4 text-sm sm:text-base">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4">
+              <dt class="font-mono text-xs font-semibold text-forest uppercase tracking-wider pt-0.5">✓ 추천 핏 (FIT)</dt>
+              <dd class="sm:col-span-3 text-ink leading-relaxed">${art.stylingPoints.recommendedFit}</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4 pt-3 border-t border-hairline">
+              <dt class="font-mono text-xs font-semibold text-terracotta uppercase tracking-wider pt-0.5">✕ 피할 아이템</dt>
+              <dd class="sm:col-span-3 text-ink leading-relaxed">${art.stylingPoints.avoidItem}</dd>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-4 pt-3 border-t border-hairline">
+              <dt class="font-mono text-xs font-semibold text-ink uppercase tracking-wider pt-0.5">● 컬러 매치</dt>
+              <dd class="sm:col-span-3 text-ink leading-relaxed">${art.stylingPoints.colorTip}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Editor's Analog Note (Vintage Double Border) -->
+        <section class="analog-note-box p-6 sm:p-8 mb-12">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-[11px] font-semibold tracking-[0.2em] text-terracotta uppercase">
+              EDITOR'S ANALOG NOTE
+            </span>
+            <span class="font-mono text-[10px] text-ink-muted">40대 에디터의 한 줄 평</span>
+          </div>
+          <blockquote class="font-serif text-base sm:text-lg text-ink leading-relaxed italic">
+            “${art.analogNote}”
+          </blockquote>
+          <p class="mt-4 text-right font-mono text-xs text-ink-muted">
+            — Written by Editor K (44, Analog Menswear Curator)
+          </p>
+        </section>
+
+        <!-- SHOP THE LOOK (Affiliate Monetization Section) -->
+        <section class="border-t-2 border-ink pt-8 mb-14">
+          <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
+            <div>
+              <p class="font-mono text-[11px] tracking-widest text-terracotta uppercase">SHOP THE LOOK</p>
+              <h2 class="font-serif text-2xl font-bold text-ink mt-0.5">에디터 추천 아이템</h2>
+            </div>
+            <span class="font-mono text-[10px] text-ink-muted">CURATED FOR 40s FIT</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${art.shopItems
+              .map(
+                (item) => `
+              <div class="border border-ink bg-paper p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-mono text-xs font-bold tracking-wider text-forest">${item.brand}</span>
+                    <span class="font-mono text-xs font-semibold text-ink">${item.price}</span>
+                  </div>
+                  <h3 class="font-serif text-base font-bold text-ink mb-2">${item.name}</h3>
+                  <p class="text-xs text-ink-muted leading-relaxed mb-4">
+                    <strong class="text-ink font-medium">40대 핏 조언:</strong> ${item.advice}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="showToast('[제휴 링크] ${item.brand} 상품 최저가 페이지로 이동합니다.')"
+                  class="w-full py-2.5 px-3 border border-ink bg-paper-dark/60 hover:bg-ink hover:text-paper font-mono text-xs font-medium transition-colors cursor-pointer text-center"
+                >
+                  ${item.platform} ↗
+                </button>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          <p class="mt-4 text-[11px] text-ink-muted leading-relaxed">
+            * 위 링크는 무신사 큐레이터 및 쿠팡 파트너스 활동의 일환으로, 구매 시 에디터에게 일정액의 수수료가 제공됩니다. 독자의 구매 가격에는 변동이 없습니다.
+          </p>
+        </section>
+
+        <!-- Related Articles -->
+        <section class="border-t border-ink pt-8">
+          <h3 class="font-serif text-xl font-bold text-ink mb-5">함께 읽으면 좋은 이슈</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            ${relatedArticles
+              .map(
+                (rel) => `
+              <div onclick="openArticle('${rel.id}')" class="group cursor-pointer border-b sm:border-b-0 border-hairline pb-4 sm:pb-0">
+                <div class="film-frame aspect-[4/3] mb-2.5 border border-ink">
+                  <img
+                    src="${rel.image}"
+                    alt="${rel.title}"
+                    onerror="handleImageError(this, '${rel.category}')"
+                    class="film-photo w-full h-full object-cover"
+                  />
+                </div>
+                <p class="font-mono text-[10px] text-forest mb-1">${rel.category}</p>
+                <h4 class="font-serif text-sm font-bold text-ink group-hover:text-terracotta leading-snug line-clamp-2">
+                  ${rel.title}
+                </h4>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateReadingProgress();
+    }
+
+    function updateReaderScrapButton() {
+      const btn = document.getElementById('reader-scrap-btn');
+      if (!btn || !state.currentArticleId) return;
+      const isScrapped = state.scraps.includes(state.currentArticleId);
+      btn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 border font-mono text-xs transition-colors cursor-pointer ${
+        isScrapped
+          ? 'bg-forest text-paper border-forest'
+          : 'border-ink text-ink hover:bg-paper-dark'
+      }`;
+      btn.innerHTML = isScrapped ? '★ 스크랩 저장됨' : '☆ 기사 스크랩';
+      btn.onclick = () => toggleScrap(state.currentArticleId);
+    }
+
+    function showHomeView() {
+      state.currentArticleId = null;
+      document.getElementById('reader-view').classList.add('hidden');
+      document.getElementById('reading-progress-wrap').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      renderHero();
+      renderArticlesGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. FILTER & INTERACTION HANDLERS
+    // =========================================================================
+    function setCategory(categoryId) {
+      state.activeCategory = categoryId;
+      if (state.currentArticleId) {
+        showHomeView();
+      }
+      renderCategoryTabs();
+      renderArticlesGrid();
+    }
+
+    function selectCategoryFromFooter(categoryId) {
+      setCategory(categoryId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFit(fit) {
+      state.activeFit = fit;
+      renderFilterButtons();
+      renderArticlesGrid();
+    }
+
+    function setTpo(tpo) {
+      state.activeTpo = tpo;
+      renderFilterButtons();
+      renderArticlesGrid();
+    }
+
+    function selectTrendKeyword(keyword) {
+      state.activeKeyword = state.activeKeyword === keyword ? null : keyword;
+      renderTrendRadar();
+      renderArticlesGrid();
+      if (state.activeKeyword) {
+        showToast(`"${keyword}" 관련 기사로 필터링했습니다.`);
+      }
+    }
+
+    function clearKeywordFilter() {
+      state.activeKeyword = null;
+      renderTrendRadar();
+      renderArticlesGrid();
+    }
+
+    function resetAllFilters() {
+      state.activeCategory = 'ALL';
+      state.activeFit = '전체';
+      state.activeTpo = '전체';
+      state.activeKeyword = null;
+      renderCategoryTabs();
+      renderFilterButtons();
+      renderTrendRadar();
+      renderArticlesGrid();
+    }
+
+    function toggleScrap(articleId) {
+      const idx = state.scraps.indexOf(articleId);
+      if (idx > -1) {
+        state.scraps.splice(idx, 1);
+        showToast('스크랩함에서 기사를 제거했습니다.');
+      } else {
+        state.scraps.push(articleId);
+        showToast('스크랩함에 기사를 저장했습니다.');
+      }
+      saveScrapsToStorage();
+      updateScrapBadge();
+      renderHero();
+      renderArticlesGrid();
+      updateReaderScrapButton();
+      renderScrapModalList();
+    }
+
+    // =========================================================================
+    // 8. SCRAPBOOK MODAL
+    // =========================================================================
+    function openScrapModal() {
+      renderScrapModalList();
+      const modal = document.getElementById('scrap-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeScrapModal() {
+      const modal = document.getElementById('scrap-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderScrapModalList() {
+      const container = document.getElementById('scrap-modal-list');
+      const savedArticles = ARTICLES.filter((a) => state.scraps.includes(a.id));
+
+      if (savedArticles.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center">
+            <p class="font-serif text-base font-semibold text-ink mb-1">아직 스크랩한 기사가 없습니다.</p>
+            <p class="text-xs text-ink-muted">마음에 드는 코디 기사의 북마크 버튼을 눌러 저장해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = savedArticles
+        .map(
+          (art) => `
+        <div class="flex items-start gap-3.5 pb-4 border-b border-hairline last:border-b-0">
+          <img
+            src="${art.image}"
+            alt="${art.title}"
+            onerror="handleImageError(this, 'ISSUE 40')"
+            onclick="closeScrapModal(); openArticle('${art.id}')"
+            class="w-20 h-16 object-cover border border-ink film-photo shrink-0 cursor-pointer"
+          />
+          <div class="flex-1 min-w-0">
+            <p class="font-mono text-[10px] text-forest">${art.category} · ${art.fit}</p>
+            <h4
+              onclick="closeScrapModal(); openArticle('${art.id}')"
+              class="font-serif text-sm font-bold text-ink hover:text-terracotta cursor-pointer line-clamp-2 mt-0.5"
+            >
+              ${art.title}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onclick="toggleScrap('${art.id}')"
+            class="font-mono text-[11px] text-ink-muted hover:text-terracotta shrink-0 px-1.5 py-1 cursor-pointer"
+            title="삭제"
+          >
+            삭제
+          </button>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 9. READING PROGRESS BAR ON SCROLL
+    // =========================================================================
+    function updateReadingProgress() {
+      if (!state.currentArticleId) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('reading-progress-bar').style.width = `${percent}%`;
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryTabs();
+      renderFilterButtons();
+      renderHero();
+      renderArticlesGrid();
+      renderTrendRadar();
+      updateScrapBadge();
+
+      // Scrap modal bindings
+      document.getElementById('open-scrap-btn').addEventListener('click', openScrapModal);
+      document.getElementById('close-scrap-btn').addEventListener('click', closeScrapModal);
+      document.getElementById('scrap-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'scrap-modal') closeScrapModal();
+      });
+
+      // Newsletter form binding
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('newsletter-email');
+        if (emailInput.value.trim()) {
+          showToast(`구독이 완료되었습니다! 일요일 아침 ${emailInput.value.trim()}로 찾아뵙겠습니다.`);
+          emailInput.value = '';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
