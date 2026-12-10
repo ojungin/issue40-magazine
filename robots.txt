@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ojungin.github.io/issue40-magazine/sitemap.xml
