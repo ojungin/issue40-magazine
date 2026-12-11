@@ -1628,7 +1628,7 @@
     // =========================================================================
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
     window.addEventListener('popstate', function (event) {
-      if (event.state && event.state.issue40OriginalArticle) showHomeView();
+      if (state.currentArticleId && (!event.state || !event.state.issue40OriginalArticle)) showHomeView();
     });
 
     document.addEventListener('DOMContentLoaded', () => {
