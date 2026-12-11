@@ -1183,11 +1183,8 @@
               </div>
 
               <!-- Title & Summary -->
-              <h3
-                onclick="openArticle('${art.id}')"
-                class="font-serif text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-terracotta transition-colors cursor-pointer mb-2"
-              >
-                ${art.title}
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-terracotta transition-colors mb-2">
+                <a href="?article=${encodeURIComponent(art.id)}" onclick="event.preventDefault(); openArticle('${art.id}')">${art.title}</a>
               </h3>
               <p class="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2 mb-4 flex-1">
                 ${art.summary}
@@ -1195,13 +1192,13 @@
 
               <!-- Read More -->
               <div class="flex items-center justify-between pt-2">
-                <button
-                  type="button"
-                  onclick="openArticle('${art.id}')"
+                <a
+                  href="?article=${encodeURIComponent(art.id)}"
+                  onclick="event.preventDefault(); openArticle('${art.id}')"
                   class="font-mono text-xs font-medium text-ink group-hover:text-terracotta transition-colors cursor-pointer"
                 >
                   READ ISSUE →
-                </button>
+                </a>
                 <span class="font-mono text-[10px] text-ink-muted">${art.readTime}</span>
               </div>
             </article>
