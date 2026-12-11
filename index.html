@@ -4,6 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISSUE 40 — 40대 남성을 위한 아날로그 패션 & 체형별 큐레이션 매거진</title>
+  <meta name="description" content="ISSUE 40은 40대 남성을 위한 한국어 패션 매거진입니다. 체형별 핏, 출근·주말 TPO 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다." />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="author" content="ISSUE 40 편집부" />
+  <meta name="theme-color" content="#F4F1EA" />
+  <link rel="canonical" href="https://ojungin.github.io/issue40-magazine/" />
+  <link rel="alternate" hreflang="ko-KR" href="https://ojungin.github.io/issue40-magazine/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ISSUE 40" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://ojungin.github.io/issue40-magazine/" />
+  <meta property="og:title" content="ISSUE 40 — 40대 남성을 위한 아날로그 패션 매거진" />
+  <meta property="og:description" content="체형별 핏과 출근·주말 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ISSUE 40 — 40대 남성을 위한 아날로그 패션 매거진" />
+  <meta name="twitter:description" content="체형별 핏과 출근·주말 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
+  <script id="site-schema" type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://ojungin.github.io/issue40-magazine/#organization","name":"ISSUE 40","url":"https://ojungin.github.io/issue40-magazine/","description":"40대 남성을 위한 한국어 아날로그 패션 매거진. 체형별 핏과 상황별 코디, 남성복 트렌드를 소개합니다.","knowsAbout":["40대 남성 패션","체형별 남성 코디","남성복 트렌드","출근룩","아날로그 패션"]},
+    {"@type":"WebSite","@id":"https://ojungin.github.io/issue40-magazine/#website","name":"ISSUE 40","url":"https://ojungin.github.io/issue40-magazine/","inLanguage":"ko-KR","publisher":{"@id":"https://ojungin.github.io/issue40-magazine/#organization"},"description":"40대 남성을 위한 아날로그 패션 및 체형별 큐레이션 매거진"}
+  ]}
+  </script>
 
   <!-- Google Fonts: Playfair Display, Noto Serif KR, Noto Sans KR, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1227,9 +1250,123 @@
     // =========================================================================
     // 6. ARTICLE READER VIEW
     // =========================================================================
-    function openArticle(articleId) {
+    const ISSUE40_SITE_URL = 'https://ojungin.github.io/issue40-magazine/';
+    const ISSUE40_HOME_DESCRIPTION = 'ISSUE 40은 40대 남성을 위한 한국어 패션 매거진입니다. 체형별 핏, 출근·주말 TPO 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다.';
+
+    function setMetaTag(selector, attribute, key, value) {
+      let tag = document.head.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', value || '');
+    }
+
+    function readableText(value) {
+      const node = document.createElement('div');
+      node.innerHTML = String(value || '');
+      node.querySelectorAll('script,style,noscript').forEach(el => el.remove());
+      return (node.textContent || '').replace(/\\s+/g, ' ').trim();
+    }
+
+    function setArticleSchema(art, url, description) {
+      const pageSchema = document.getElementById('page-schema') || document.createElement('script');
+      pageSchema.id = 'page-schema';
+      pageSchema.type = 'application/ld+json';
+      const sourceText = art.originalHtml
+        ? readableText(art.originalHtml)
+        : [art.leadParagraph, ...(art.bodyParagraphs || []), ...(art.body || []).map(section => section.text)]
+            .filter(Boolean).map(readableText).join(' ');
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': url + '#article',
+        headline: art.title,
+        description: description,
+        articleBody: sourceText.slice(0, 5000),
+        articleSection: art.category || art.type || 'ISSUE 40',
+        keywords: [...new Set([...(art.tags || []), art.fit, art.tpo].filter(Boolean))].join(', '),
+        inLanguage: 'ko-KR',
+        isAccessibleForFree: true,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        author: { '@type': 'Organization', name: 'ISSUE 40 편집부', url: ISSUE40_SITE_URL },
+        publisher: { '@type': 'Organization', name: 'ISSUE 40', url: ISSUE40_SITE_URL }
+      };
+      const published = String(art.date || '').match(/^\\d{4}-\\d{2}-\\d{2}$/);
+      if (published) schema.datePublished = published[0];
+      let image = art.image || '';
+      if (!image && art.originalHtml) {
+        const imageMatch = art.originalHtml.match(/<img[^>]+src=["'](https?:[^"']+)["']/i);
+        if (imageMatch) image = imageMatch[1];
+      }
+      if (/^https?:\\/\\//i.test(image)) schema.image = [image];
+      pageSchema.textContent = JSON.stringify(schema).replace(/</g, '\\u003c');
+      if (!pageSchema.isConnected) document.head.appendChild(pageSchema);
+    }
+
+    function updateArticleMetadata(art) {
+      const description = readableText(art.summary || art.subtitle || art.leadParagraph || art.title).slice(0, 300);
+      const url = ISSUE40_SITE_URL + '?article=' + encodeURIComponent(art.id);
+      document.title = (art.title || 'ISSUE 40') + ' | ISSUE 40';
+      setMetaTag('meta[name="description"]', 'name', 'description', description);
+      setMetaTag('meta[property="og:type"]', 'property', 'og:type', 'article');
+      setMetaTag('meta[property="og:title"]', 'property', 'og:title', document.title);
+      setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+      setMetaTag('meta[property="og:url"]', 'property', 'og:url', url);
+      setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', document.title);
+      setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+      const canonical = document.head.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = url;
+      setArticleSchema(art, url, description);
+    }
+
+    function updateHomeMetadata() {
+      document.title = 'ISSUE 40 — 40대 남성을 위한 아날로그 패션 & 체형별 큐레이션 매거진';
+      setMetaTag('meta[name="description"]', 'name', 'description', ISSUE40_HOME_DESCRIPTION);
+      setMetaTag('meta[property="og:type"]', 'property', 'og:type', 'website');
+      setMetaTag('meta[property="og:title"]', 'property', 'og:title', 'ISSUE 40 — 40대 남성을 위한 아날로그 패션 매거진');
+      setMetaTag('meta[property="og:description"]', 'property', 'og:description', '체형별 핏과 출근·주말 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다.');
+      setMetaTag('meta[property="og:url"]', 'property', 'og:url', ISSUE40_SITE_URL);
+      setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', 'ISSUE 40 — 40대 남성을 위한 아날로그 패션 매거진');
+      setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', '체형별 핏과 출근·주말 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다.');
+      const canonical = document.head.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = ISSUE40_SITE_URL;
+      document.getElementById('page-schema')?.remove();
+    }
+
+    function setFeedSchema(articles) {
+      const feedSchema = document.getElementById('feed-schema') || document.createElement('script');
+      feedSchema.id = 'feed-schema';
+      feedSchema.type = 'application/ld+json';
+      feedSchema.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'ISSUE 40 최신 발행 기사',
+        itemListElement: articles.map((article, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Article',
+            headline: article.title,
+            description: readableText(article.summary || article.subtitle || article.title).slice(0, 300),
+            inLanguage: 'ko-KR',
+            author: { '@type': 'Organization', name: 'ISSUE 40 편집부' },
+            ...(article.date ? { datePublished: article.date } : {})
+          }
+        }))
+      }).replace(/</g, '\\u003c');
+      if (!feedSchema.isConnected) document.head.appendChild(feedSchema);
+    }
+
+    function openArticle(articleId, updateHistory = true) {
       const art = ARTICLES.find((a) => a.id === articleId);
       if (!art) return;
+      if (updateHistory) {
+        const articleUrl = ISSUE40_SITE_URL + '?article=' + encodeURIComponent(articleId);
+        history.pushState({ issue40ArticleId: articleId }, '', articleUrl);
+      }
+      updateArticleMetadata(art);
 
       if (art.originalHtml) {
         state.currentArticleId = articleId;
@@ -1262,7 +1399,6 @@
         });
         frame.srcdoc = art.originalHtml;
         container.replaceChildren(frame);
-        history.pushState({ issue40OriginalArticle: articleId }, '', '#article-' + encodeURIComponent(articleId));
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -1459,8 +1595,10 @@
       btn.onclick = () => toggleScrap(state.currentArticleId);
     }
 
-    function showHomeView() {
+    function showHomeView(updateHistory = true) {
       state.currentArticleId = null;
+      updateHomeMetadata();
+      if (updateHistory && new URLSearchParams(window.location.search).has('article')) history.replaceState({ issue40Home: true }, '', ISSUE40_SITE_URL);
       document.getElementById('magazine-header').classList.remove('hidden');
       document.getElementById('reader-topbar').classList.remove('hidden');
       document.querySelector('footer').classList.remove('hidden');
@@ -1628,7 +1766,9 @@
     // =========================================================================
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
     window.addEventListener('popstate', function (event) {
-      if (state.currentArticleId && (!event.state || !event.state.issue40OriginalArticle)) showHomeView();
+      const articleId = (event.state && event.state.issue40ArticleId) || new URLSearchParams(window.location.search).get('article');
+      if (articleId) openArticle(articleId, false);
+      else if (state.currentArticleId) showHomeView(false);
     });
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1639,17 +1779,25 @@
       renderTrendRadar();
       updateScrapBadge();
       window.issue40ReceivePublished = function (payload) {
-        (payload.articles || []).forEach(function (article) {
+        const feedArticles = payload.articles || [];
+        feedArticles.forEach(function (article) {
           const existing = ARTICLES.findIndex(function (item) { return item.id === article.id; });
           if (existing >= 0) ARTICLES[existing] = article;
           else ARTICLES.push(article);
         });
+        setFeedSchema(feedArticles);
         renderArticlesGrid();
+        const requestedArticleId = new URLSearchParams(window.location.search).get('article');
+        if (requestedArticleId) openArticle(requestedArticleId, false);
       };
       const publishedFeed = document.createElement('script');
       publishedFeed.src = 'https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec?feed=1&callback=issue40ReceivePublished';
       publishedFeed.async = true;
       document.body.appendChild(publishedFeed);
+      const requestedArticleId = new URLSearchParams(window.location.search).get('article');
+      if (requestedArticleId && ARTICLES.some(article => article.id === requestedArticleId)) {
+        openArticle(requestedArticleId, false);
+      }
 
       // Scrap modal bindings
       document.getElementById('open-scrap-btn').addEventListener('click', openScrapModal);
