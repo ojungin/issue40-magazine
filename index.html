@@ -1264,7 +1264,7 @@
       const node = document.createElement('div');
       node.innerHTML = String(value || '');
       node.querySelectorAll('script,style,noscript').forEach(el => el.remove());
-      return (node.textContent || '').replace(/\\s+/g, ' ').trim();
+      return (node.textContent || '').replace(/\s+/g, ' ').trim();
     }
 
     function setArticleSchema(art, url, description) {
@@ -1290,14 +1290,14 @@
         author: { '@type': 'Organization', name: 'ISSUE 40 편집부', url: ISSUE40_SITE_URL },
         publisher: { '@type': 'Organization', name: 'ISSUE 40', url: ISSUE40_SITE_URL }
       };
-      const published = String(art.date || '').match(/^\\d{4}-\\d{2}-\\d{2}$/);
+      const published = String(art.date || '').match(/^\d{4}-\d{2}-\d{2}$/);
       if (published) schema.datePublished = published[0];
       let image = art.image || '';
       if (!image && art.originalHtml) {
         const imageMatch = art.originalHtml.match(/<img[^>]+src=["'](https?:[^"']+)["']/i);
         if (imageMatch) image = imageMatch[1];
       }
-      if (/^https?:\\/\\//i.test(image)) schema.image = [image];
+      if (/^https?:\/\//i.test(image)) schema.image = [image];
       pageSchema.textContent = JSON.stringify(schema).replace(/</g, '\\u003c');
       if (!pageSchema.isConnected) document.head.appendChild(pageSchema);
     }
