@@ -1499,18 +1499,7 @@
       }
       saveScrapsToStorage();
       updateScrapBadge();
-      window.issue40ReceivePublished = function (payload) {
-        (payload.articles || []).forEach(function (article) {
-          const existing = ARTICLES.findIndex(function (item) { return item.id === article.id; });
-          if (existing >= 0) ARTICLES[existing] = article;
-          else ARTICLES.push(article);
-        });
-        renderArticlesGrid();
-      };
-      const publishedFeed = document.createElement('script');
-      publishedFeed.src = 'https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec?feed=1&callback=issue40ReceivePublished';
-      publishedFeed.async = true;
-      document.body.appendChild(publishedFeed);
+
       renderHero();
       renderArticlesGrid();
       updateReaderScrapButton();
@@ -1604,6 +1593,18 @@
       renderArticlesGrid();
       renderTrendRadar();
       updateScrapBadge();
+      window.issue40ReceivePublished = function (payload) {
+        (payload.articles || []).forEach(function (article) {
+          const existing = ARTICLES.findIndex(function (item) { return item.id === article.id; });
+          if (existing >= 0) ARTICLES[existing] = article;
+          else ARTICLES.push(article);
+        });
+        renderArticlesGrid();
+      };
+      const publishedFeed = document.createElement('script');
+      publishedFeed.src = 'https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec?feed=1&callback=issue40ReceivePublished';
+      publishedFeed.async = true;
+      document.body.appendChild(publishedFeed);
 
       // Scrap modal bindings
       document.getElementById('open-scrap-btn').addEventListener('click', openScrapModal);
