@@ -38,8 +38,8 @@ if (naverId && naverSecret) {
     for (let i = 0; i < candidates.length; i += 4) {
       const batch = candidates.slice(i, i + 4);
       const terms = [...batch, '남자 패션'];
-      const data = await json('https://openapi.naver.com/v1/datalab/search', {
-        method:'POST', headers:{'Content-Type':'application/json','X-Naver-Client-Id':naverId,'X-Naver-Client-Secret':naverSecret},
+      const data = await json('https://naverapihub.apigw.ntruss.com/search-trend/v1/search', {
+        method:'POST', headers:{'Content-Type':'application/json','X-NCP-APIGW-API-KEY-ID':naverId,'X-NCP-APIGW-API-KEY':naverSecret},
         body:JSON.stringify({startDate:date(start),endDate:date(end),timeUnit:'date',
           keywordGroups:terms.map(k => ({groupName:k,keywords:[k]})),ages:['7','8']})
       });
