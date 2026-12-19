@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 6'
 permissions:
   contents: read
   pages: write
@@ -18,6 +20,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Identify Saturday reporting week
+        id: week
+        run: echo "week=$(node scripts/collect_trends.js --week-key)" >> "$GITHUB_OUTPUT"
+      - name: Restore weekly trend snapshot
+        id: trend-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/trends.json
+          key: issue40-trends-${{ steps.week.outputs.week }}
+      - name: Collect weekly fashion trends
+        id: collect
+        if: steps.trend-cache.outputs.cache-hit != 'true'
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/collect_trends.js
+      - name: Save weekly trend snapshot
+        if: steps.trend-cache.outputs.cache-hit != 'true' && steps.collect.outputs.cacheable == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data/trends.json
+          key: issue40-trends-${{ steps.week.outputs.week }}
       - name: Build article pages and SEO files
         run: node scripts/build_site.js
       - uses: actions/upload-pages-artifact@v3
