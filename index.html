@@ -8,12 +8,12 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="author" content="ISSUE 40 편집부" />
   <meta name="theme-color" content="#F4F1EA" />
-  <link rel="canonical" href="https://ojungin.github.io/issue40-magazine/" />
-  <link rel="alternate" hreflang="ko-KR" href="https://ojungin.github.io/issue40-magazine/" />
+  <link rel="canonical" href="https://issue40.kr/" />
+  <link rel="alternate" hreflang="ko-KR" href="https://issue40.kr/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ISSUE 40" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:url" content="https://ojungin.github.io/issue40-magazine/" />
+  <meta property="og:url" content="https://issue40.kr/" />
   <meta property="og:title" content="ISSUE 40 — 40대 남성을 위한 아날로그 패션 매거진" />
   <meta property="og:description" content="체형별 핏과 출근·주말 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
@@ -23,8 +23,8 @@
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" />
   <script id="site-schema" type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","@id":"https://ojungin.github.io/issue40-magazine/#organization","name":"ISSUE 40","url":"https://ojungin.github.io/issue40-magazine/","description":"40대 남성을 위한 한국어 아날로그 패션 매거진. 체형별 핏과 상황별 코디, 남성복 트렌드를 소개합니다.","knowsAbout":["40대 남성 패션","체형별 남성 코디","남성복 트렌드","출근룩","아날로그 패션"]},
-    {"@type":"WebSite","@id":"https://ojungin.github.io/issue40-magazine/#website","name":"ISSUE 40","url":"https://ojungin.github.io/issue40-magazine/","inLanguage":"ko-KR","publisher":{"@id":"https://ojungin.github.io/issue40-magazine/#organization"},"description":"40대 남성을 위한 아날로그 패션 및 체형별 큐레이션 매거진"}
+    {"@type":"Organization","@id":"https://issue40.kr/#organization","name":"ISSUE 40","url":"https://issue40.kr/","description":"40대 남성을 위한 한국어 아날로그 패션 매거진. 체형별 핏과 상황별 코디, 남성복 트렌드를 소개합니다.","knowsAbout":["40대 남성 패션","체형별 남성 코디","남성복 트렌드","출근룩","아날로그 패션"]},
+    {"@type":"WebSite","@id":"https://issue40.kr/#website","name":"ISSUE 40","url":"https://issue40.kr/","inLanguage":"ko-KR","publisher":{"@id":"https://issue40.kr/#organization"},"description":"40대 남성을 위한 아날로그 패션 및 체형별 큐레이션 매거진"}
   ]}
   </script>
 
@@ -1320,7 +1320,7 @@
     // =========================================================================
     // 6. ARTICLE READER VIEW
     // =========================================================================
-    const ISSUE40_SITE_URL = 'https://ojungin.github.io/issue40-magazine/';
+    const ISSUE40_SITE_URL = location.hostname === 'ojungin.github.io' ? 'https://ojungin.github.io/issue40-magazine/' : 'https://issue40.kr/';
     const ISSUE40_HOME_DESCRIPTION = 'ISSUE 40은 40대 남성을 위한 한국어 패션 매거진입니다. 체형별 핏, 출근·주말 TPO 코디, 남성복 트렌드를 근거 자료와 함께 소개합니다.';
 
     function setMetaTag(selector, attribute, key, value) {
