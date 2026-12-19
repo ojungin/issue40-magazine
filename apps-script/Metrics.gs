@@ -12,7 +12,11 @@ function doGet(e) {
     return ContentService.createTextOutput(cb ? cb + '(' + JSON.stringify(result) + ');' : JSON.stringify(result))
       .setMimeType(cb ? ContentService.MimeType.JAVASCRIPT : ContentService.MimeType.JSON);
   }
-  return legacyDoGet_(e);
+  const output = legacyDoGet_(e);
+  if ((p.section === 'stats' || p.section === 'mailing') && typeof output.append === 'function') {
+    output.append('<script>window.issue40RequestedSection="' + p.section + '";<\/script>');
+  }
+  return output;
 }
 function issue40Sheet_(name, headers) {
   const ss = databaseSheet_().getParent();
