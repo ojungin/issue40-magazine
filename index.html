@@ -227,10 +227,11 @@
   <!-- ===================================================================== -->
   <!-- MAIN VIEW: MAGAZINE HOME                                              -->
   <!-- ===================================================================== -->
-  <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+  <main id="content-area" class="flex-1 w-full">
+  <div id="home-view" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
     <!-- 1. HERO COVER STORY -->
-    <section id="hero-section" class="hidden mb-6 pb-4 border-b border-ink">
+    <section id="hero-section" class="mb-10 pb-10 border-b border-ink">
       <!-- Rendered via JS -->
     </section>
 
@@ -360,12 +361,12 @@
 
       </aside>
     </div>
-  </main>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- ARTICLE READER VIEW (Full-Page Editorial Reader)                      -->
   <!-- ===================================================================== -->
-  <article id="reader-view" class="hidden flex-1 w-full bg-paper animate-fade-in">
+  <article id="reader-view" class="hidden w-full bg-paper">
     <!-- Sticky Reader Top Bar -->
     <div id="reader-topbar" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-ink">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
@@ -400,6 +401,8 @@
   <!-- ===================================================================== -->
   <!-- MAGAZINE FOOTER                                                       -->
   <!-- ===================================================================== -->
+  </main>
+
   <footer class="mt-16 border-t-2 border-ink bg-paper-dark/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-hairline">
@@ -953,24 +956,80 @@
     }
 
     function renderHero() {
-      const container = document.getElementById('hero-section');
-      const hero = ARTICLES.find(a => a.id === selectedCoverId);
-      container.replaceChildren();
-      container.classList.toggle('hidden', !hero);
+      const hero = ARTICLES.find((a) => a.id === selectedCoverId) || ARTICLES.find((a) => a.isHero) || ARTICLES[0];
       if (!hero) return;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'text-left w-full flex items-center gap-4';
-      const image = document.createElement('img');
-      image.src = hero.image;
-      image.alt = '';
-      image.className = 'w-24 h-20 object-cover';
-      const label = document.createElement('span');
-      label.className = 'font-serif text-lg font-bold';
-      label.textContent = '메인 커버 · ' + hero.title;
-      button.append(image, label);
-      button.onclick = () => openArticle(hero.id);
-      container.appendChild(button);
+      const container = document.getElementById('hero-section');
+      const isScrapped = state.scraps.includes(hero.id);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <!-- Left: Film Frame Cover Photo -->
+          <div class="lg:col-span-7 group cursor-pointer" onclick="openArticle('${hero.id}')">
+            <div class="border border-ink p-2 bg-paper">
+              <div class="film-frame aspect-[16/10] w-full">
+                <img
+                  src="${hero.image}"
+                  alt="${hero.title}"
+                  onerror="handleImageError(this, 'ISSUE 40 COVER STORY')"
+                  class="film-photo w-full h-full object-cover"
+                />
+                <div class="absolute top-3 left-3 z-10 flex items-center gap-2">
+                  <span class="px-2.5 py-1 bg-terracotta text-paper font-mono text-[10px] font-semibold tracking-widest uppercase">
+                    COVER STORY
+                  </span>
+                  <span class="px-2 py-1 bg-ink/85 text-paper font-mono text-[10px]">
+                    ${hero.publishTime} 발행
+                  </span>
+                </div>
+              </div>
+              <div class="pt-2 flex items-center justify-between text-[10px] font-mono text-ink-muted">
+                <span>${hero.filmCaption}</span>
+                <span>P.01</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Headline & CTA -->
+          <div class="lg:col-span-5 flex flex-col justify-center">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-[11px] font-semibold text-terracotta tracking-wider uppercase">${hero.category}</span>
+              <span class="text-hairline">·</span>
+              <span class="px-2 py-0.5 bg-forest/10 text-forest border border-forest/30 text-[11px] font-medium">${hero.fit}</span>
+              <span class="px-2 py-0.5 bg-terracotta/10 text-terracotta border border-terracotta/30 text-[11px] font-medium">${hero.tpo}</span>
+            </div>
+
+            <h2
+              onclick="openArticle('${hero.id}')"
+              class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-snug hover:text-terracotta transition-colors cursor-pointer"
+            >
+              ${hero.title}
+            </h2>
+
+            <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed">
+              ${hero.summary}
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="openArticle('${hero.id}')"
+                class="px-5 py-2.5 bg-ink text-paper font-mono text-xs tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
+              >
+                커버스토리 읽기 →
+              </button>
+              <button
+                type="button"
+                onclick="toggleScrap('${hero.id}')"
+                class="px-3.5 py-2.5 border border-ink font-mono text-xs transition-colors cursor-pointer ${
+                  isScrapped ? 'bg-forest text-paper border-forest' : 'text-ink hover:bg-paper-dark'
+                }"
+              >
+                ${isScrapped ? '★ 스크랩됨' : '☆ 스크랩'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function getFilteredArticles() {
@@ -1407,16 +1466,13 @@
         document.getElementById('home-view').classList.add('hidden');
         document.getElementById('reader-view').classList.remove('hidden');
         document.getElementById('reading-progress-wrap').classList.add('hidden');
-        document.getElementById('magazine-header').classList.add('hidden');
-        document.getElementById('reader-topbar').classList.add('hidden');
-        document.querySelector('footer').classList.add('hidden');
         const container = document.getElementById('reader-content');
-        container.className = 'w-full max-w-none p-0 m-0';
+        container.className = 'max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6';
         const frame = document.createElement('iframe');
         frame.title = art.title + ' 원문';
         frame.setAttribute('sandbox', 'allow-same-origin allow-popups allow-popups-to-escape-sandbox');
         frame.setAttribute('referrerpolicy', 'no-referrer');
-        frame.style.cssText = 'display:block;width:100%;min-height:100vh;border:0;background:#f4f0e8';
+        frame.style.cssText = 'display:block;width:100%;min-height:600px;border:0;background:#f4f0e8';
         frame.addEventListener('load', function () {
           const resize = function () {
             try {
