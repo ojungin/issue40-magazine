@@ -27,18 +27,21 @@ function issue40Track_(p) {
   if (key !== 'home' && !/^[a-zA-Z0-9_-]{1,160}$/.test(key)) return;
   const day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
   const cache = CacheService.getScriptCache();
-  const dedup = 'metric:' + day + ':' + key + ':' + p.session;
+  const dedup = 'metric:' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, day + ':' + key + ':' + p.session));
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     if (cache.get(dedup)) return;
     const sh = issue40Sheet_('MetricsDaily', ['day','key','title','views']);
     const rows = sh.getDataRange().getValues();
-    const i = rows.findIndex(function(r,n) { return n > 0 && String(r[0]) === day && String(r[1]) === key; });
+    const i = rows.findIndex(function(r,n) { return n > 0 && issue40Day_(r[0]) === day && String(r[1]) === key; });
     const title = String(p.title || (key === 'home' ? '홈페이지' : key)).slice(0,180).replace(/^[=+@-]/,"'$&");
     if (i > 0) sh.getRange(i+1,4).setValue(Number(rows[i][3] || 0) + 1);
     else sh.appendRow([day,key,title,1]);
     cache.put(dedup,'1',21600);
   } finally { lock.releaseLock(); }
+}
+function issue40Day_(value) {
+  return value instanceof Date ? Utilities.formatDate(value,'Asia/Seoul','yyyy-MM-dd') : String(value);
 }
 function issue40Counts_() {
   const sh = issue40Sheet_('MetricsDaily', ['day','key','title','views']);
@@ -54,7 +57,7 @@ function getIssue40Stats(token) {
   const rows = sh.getDataRange().getValues().slice(1);
   const days = {}, articles = {}, totals = {home:0,articles:0};
   rows.forEach(function(r) {
-    const day = String(r[0]), key = String(r[1]), n = Number(r[3] || 0);
+    const day = issue40Day_(r[0]), key = String(r[1]), n = Number(r[3] || 0);
     if (!days[day]) days[day] = {day:day,home:0,articles:0};
     if (key === 'home') { days[day].home += n; totals.home += n; }
     else {
