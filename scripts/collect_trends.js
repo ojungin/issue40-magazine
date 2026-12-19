@@ -12,12 +12,12 @@ const date = d => new Date(d + KST).toISOString().slice(0, 10);
 function cutoff(now = Date.now()) {
   const local = new Date(now + KST);
   const midnight = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
-  let t = midnight - ((local.getUTCDay() + 1) % 7) * DAY;
-  if (now + KST < t + 9 * 3600000) t -= 7 * DAY;
-  return t - KST + 9 * 3600000;
+  let t = midnight - ((local.getUTCDay() + 2) % 7) * DAY;
+  if (now + KST < t + 7 * 3600000) t -= 7 * DAY;
+  return t - KST + 7 * 3600000;
 }
 const boundary = cutoff();
-const end = boundary - 9 * 3600000 - 1;
+const end = boundary - 7 * 3600000 - 1;
 const start = end - 13 * DAY;
 const week = date(boundary);
 if (process.argv.includes('--week-key')) {
