@@ -182,7 +182,7 @@
           <span class="hidden md:inline">DAILY 5 ISSUES · AI TREND + ANALOG CURATION</span>
         </div>
         <div class="flex items-center gap-4">
-          <span class="hidden sm:inline">2026.12.10 (THU)</span>
+          <span id="issue40-today" class="hidden sm:inline"></span>
           <button
             id="open-scrap-btn"
             type="button"
@@ -338,7 +338,7 @@
             <span class="font-mono text-[10px] px-2 py-0.5 bg-forest text-paper">TOP 5</span>
           </div>
           <p class="text-xs text-ink-muted mb-4 leading-relaxed">
-            최근 7일간 유튜브·검색량 급상승 키워드입니다. 키워드를 클릭하면 관련 기사로 즉시 필터링됩니다.
+            매주 토요일 오전 9시 기준으로 갱신합니다. 네이버 40대 검색지수와 유튜브·구글의 공개 신호를 참고합니다. 키워드를 클릭하면 관련 기사를 볼 수 있습니다.
           </p>
           <div id="trend-source-note" class="text-xs text-ink-muted mb-3">주간 데이터를 불러오는 중입니다.</div>
           <div id="trend-radar-list" class="space-y-3.5">
@@ -1261,13 +1261,13 @@
         const response = await fetch('data/articles.json', {cache: 'no-store'});
         if (!response.ok) throw new Error('Archive unavailable');
         const data = await response.json();
-        const image = ARTICLES[0].image;
+        const categoryImages = Object.fromEntries(ARTICLES.slice(0,5).map(a => [a.category, a.image]));
         const items = (data.articles || []).filter(a => a.status === 'published').map(a => ({
           id: 'editorial-' + a.slug, type: 'EDITORIAL', category: a.category || 'EDITORIAL',
           date: a.date, publishedAt: a.publishedAt || a.date, publishTime: '',
           readTime: 'EDITORIAL', fit: '전체', tpo: '전체', keywords: a.tags || [],
           title: escapeArticleText(a.title), subtitle: escapeArticleText(a.summary),
-          summary: escapeArticleText(a.summary), image, filmCaption: 'ISSUE 40 EDITORIAL',
+          summary: escapeArticleText(a.summary), image: /^https?:\/\//i.test(a.image || '') ? a.image : (categoryImages[a.category] || ARTICLES[0].image), filmCaption: 'ISSUE 40 EDITORIAL ILLUSTRATION',
           editorialData: a
         }));
         mergeArticles(items);
@@ -1281,7 +1281,10 @@
         if (!response.ok) throw new Error('Trend data unavailable');
         const data = await response.json();
         TREND_RADAR = Array.isArray(data.items) ? data.items : [];
-        if (note) note.textContent = (data.period ? data.period + ' · ' : '') + (data.note || '출처별 지표를 확인하세요.');
+        if (note) {
+          const sources = data.sources || {};
+          note.textContent = (data.period ? data.period + ' · ' : '') + '네이버: ' + (sources.naver || '미확인') + ' / 유튜브: ' + (sources.youtube || '미확인') + ' / 구글: ' + (sources.google || '미확인') + '. 유튜브·구글은 연령별 검색량을 제공하지 않습니다.';
+        }
       } catch (error) {
         TREND_RADAR = [];
         if (note) note.textContent = '트렌드 데이터를 불러오지 못했습니다.';
@@ -1838,6 +1841,8 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      const today = document.getElementById('issue40-today');
+      if (today) today.textContent = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).format(new Date());
       renderCategoryTabs();
       renderFilterButtons();
       renderHero();
