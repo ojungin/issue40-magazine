@@ -7,7 +7,8 @@
   document.head.appendChild(style); document.body.prepend(nav); document.body.appendChild(panel);
   nav.hidden=true; panel.hidden=true;
   function token(){return sessionStorage.getItem('issue40_admin_token') || '';}
-  function sync(){nav.hidden=!token(); if(!token())panel.hidden=true;}
+  var opened=false;
+  function sync(){nav.hidden=true; if(!token()){panel.hidden=true;opened=false;return;} var section=window.issue40RequestedSection; if(!opened && (section==='stats'||section==='mailing')){opened=true;open(section==='stats'?'stats':'mail');}}
   function button(label,fn,parent){var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.appendChild(b);return b;}
   function el(tag,txt,parent){var e=document.createElement(tag);if(txt!==null)e.textContent=txt;parent.appendChild(e);return e;}
   function table(parent,headers,rows){var t=el('table',null,parent),h=el('tr',null,el('thead',null,t));headers.forEach(function(x){el('th',x,h);});var b=el('tbody',null,t);rows.forEach(function(row){var tr=el('tr',null,b);row.forEach(function(v){var td=el('td',null,tr);if(v instanceof Node)td.appendChild(v);else td.textContent=String(v);});});}
@@ -15,9 +16,7 @@
     if(!token()){sync();return;}
     panel.replaceChildren();panel.hidden=false;
     var box=el('div',null,panel);box.className='inner';
-    button('← 기사 관리로',function(){panel.hidden=true;},box);
-    button('접속 통계',function(){open('stats');},box);
-    button('메일링 관리',function(){open('mail');},box);
+    var back=el('a','← 기사 관리로',box);back.href='https://ojungin.github.io/issue40-magazine/admin/';back.target='_top';
     el('h1',kind==='stats'?'접속 통계':'메일링 접수 목록',box);
     var msg=el('p','불러오는 중…',box);
     function fail(err){msg.textContent=err.message || '불러오지 못했습니다. 다시 로그인해 주세요.';}
@@ -43,8 +42,6 @@
       }).getIssue40Mailing(token());
     }
   }
-  button('접속 통계',function(){open('stats');},nav);
-  button('메일링 관리',function(){open('mail');},nav);
   sync();setInterval(sync,800);
 })();
 </script>
