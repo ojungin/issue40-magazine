@@ -340,6 +340,7 @@
           <p class="text-xs text-ink-muted mb-4 leading-relaxed">
             최근 7일간 유튜브·검색량 급상승 키워드입니다. 키워드를 클릭하면 관련 기사로 즉시 필터링됩니다.
           </p>
+          <div id="trend-source-note" class="text-xs text-ink-muted mb-3">주간 데이터를 불러오는 중입니다.</div>
           <div id="trend-radar-list" class="space-y-3.5">
             <!-- Rendered via JS -->
           </div>
@@ -527,13 +528,8 @@
     const FIT_OPTIONS = ['전체', '복부 커버형', '마른 체형', '건장·어깨 넓은형', '키 작남 비율형'];
     const TPO_OPTIONS = ['전체', '출근·비즈캐주얼', '주말 가족 나들이', '경조사·동창회', '모임·데이트'];
 
-    const TREND_RADAR = [
-      { keyword: '발마칸 코트', growth: '+142%', percent: 100 },
-      { keyword: '바버 비데일', growth: '+98%', percent: 76 },
-      { keyword: '40대 비즈니스 캐주얼', growth: '+84%', percent: 65 },
-      { keyword: '셀비지 데님', growth: '+67%', percent: 52 },
-      { keyword: '세이코 빈티지', growth: '+53%', percent: 41 },
-    ];
+    let TREND_RADAR = [];
+    let selectedCoverId = null;
 
     const ARTICLES = [
       {
@@ -996,7 +992,8 @@
     }
 
     function renderHero() {
-      const hero = ARTICLES.find((a) => a.isHero) || ARTICLES[0];
+      const hero = ARTICLES.find((a) => a.id === selectedCoverId) || ARTICLES.find((a) => a.isHero) || ARTICLES[0];
+      if (!hero) return;
       const container = document.getElementById('hero-section');
       const isScrapped = state.scraps.includes(hero.id);
 
@@ -1084,7 +1081,7 @@
           if (!matchKeyword) return false;
         }
         return true;
-      });
+      }).sort((a, b) => articleTimestamp(b) - articleTimestamp(a));
     }
 
     function renderArticlesGrid() {
@@ -1209,34 +1206,87 @@
 
     function renderTrendRadar() {
       const container = document.getElementById('trend-radar-list');
-      container.innerHTML = TREND_RADAR.map((item, idx) => {
-        const isActive = state.activeKeyword === item.keyword;
-        return `
-          <button
-            type="button"
-            onclick="selectTrendKeyword('${item.keyword}')"
-            class="w-full text-left group cursor-pointer p-2 -mx-2 transition-colors ${
-              isActive ? 'bg-paper-dark border-l-2 border-terracotta' : 'hover:bg-paper-dark/60'
-            }"
-          >
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <div class="flex items-center gap-2">
-                <span class="font-mono font-bold ${idx === 0 ? 'text-terracotta' : 'text-ink-muted'}">0${idx + 1}</span>
-                <span class="font-serif font-semibold text-ink group-hover:text-terracotta transition-colors">
-                  ${item.keyword}
-                </span>
-              </div>
-              <span class="font-mono text-[11px] font-semibold text-terracotta">${item.growth}</span>
-            </div>
-            <div class="w-full h-1.5 bg-hairline overflow-hidden">
-              <div
-                class="h-full ${idx === 0 ? 'bg-terracotta' : 'bg-forest'} transition-all duration-500"
-                style="width: ${item.percent}%"
-              ></div>
-            </div>
-          </button>
-        `;
-      }).join('');
+      container.replaceChildren();
+      if (!TREND_RADAR.length) {
+        const empty = document.createElement('p');
+        empty.className = 'text-sm text-ink-muted';
+        empty.textContent = '이번 주 확인된 트렌드 데이터가 없습니다.';
+        container.appendChild(empty);
+        return;
+      }
+      TREND_RADAR.forEach((item, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'w-full text-left p-2 border-b border-hairline hover:bg-paper-dark';
+        const name = document.createElement('strong');
+        name.textContent = String(index + 1).padStart(2, '0') + '  ' + item.keyword;
+        const detail = document.createElement('div');
+        detail.className = 'text-xs text-ink-muted mt-1';
+        detail.textContent = item.label;
+        button.append(name, detail);
+        button.addEventListener('click', () => selectTrendKeyword(item.keyword));
+        container.appendChild(button);
+      });
+    }
+
+    function articleTimestamp(article) {
+      const raw = article.publishedAt || article.date || '';
+      const normalized = String(raw).replace(/^(\d{4})\.(\d{2})\.(\d{2})/, '$1-$2-$3');
+      const time = Date.parse(normalized);
+      if (!Number.isFinite(time)) return 0;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(normalized) && /^\d{2}:\d{2}$/.test(article.publishTime || '')) {
+        return Date.parse(normalized + 'T' + article.publishTime + ':00+09:00') || time;
+      }
+      return time;
+    }
+
+    function escapeArticleText(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function mergeArticles(items) {
+      items.forEach(article => {
+        const i = ARTICLES.findIndex(item => item.id === article.id);
+        if (i >= 0) ARTICLES[i] = article;
+        else ARTICLES.push(article);
+      });
+      renderHero();
+      renderArticlesGrid();
+      const requested = new URLSearchParams(window.location.search).get('article');
+      if (requested && !state.currentArticleId && ARTICLES.some(a => a.id === requested)) openArticle(requested, false);
+    }
+
+    async function loadEditorialArchive() {
+      try {
+        const response = await fetch('data/articles.json', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Archive unavailable');
+        const data = await response.json();
+        const image = ARTICLES[0].image;
+        const items = (data.articles || []).filter(a => a.status === 'published').map(a => ({
+          id: 'editorial-' + a.slug, type: 'EDITORIAL', category: a.category || 'EDITORIAL',
+          date: a.date, publishedAt: a.publishedAt || a.date, publishTime: '',
+          readTime: 'EDITORIAL', fit: '전체', tpo: '전체', keywords: a.tags || [],
+          title: escapeArticleText(a.title), subtitle: escapeArticleText(a.summary),
+          summary: escapeArticleText(a.summary), image, filmCaption: 'ISSUE 40 EDITORIAL',
+          editorialData: a
+        }));
+        mergeArticles(items);
+      } catch (error) { console.warn('Editorial archive:', error); }
+    }
+
+    async function loadTrendData() {
+      const note = document.getElementById('trend-source-note');
+      try {
+        const response = await fetch('data/trends.json', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Trend data unavailable');
+        const data = await response.json();
+        TREND_RADAR = Array.isArray(data.items) ? data.items : [];
+        if (note) note.textContent = (data.period ? data.period + ' · ' : '') + (data.note || '출처별 지표를 확인하세요.');
+      } catch (error) {
+        TREND_RADAR = [];
+        if (note) note.textContent = '트렌드 데이터를 불러오지 못했습니다.';
+      }
+      renderTrendRadar();
     }
 
     function updateScrapBadge() {
@@ -1364,6 +1414,25 @@
         history.pushState({ issue40ArticleId: articleId }, '', articleUrl);
       }
       updateArticleMetadata(art);
+
+      if (art.editorialData) {
+        const data = art.editorialData;
+        state.currentArticleId = articleId;
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('reader-view').classList.remove('hidden');
+        document.getElementById('reading-progress-wrap').classList.remove('hidden');
+        updateReaderScrapButton();
+        const container = document.getElementById('reader-content');
+        container.className = 'max-w-3xl mx-auto px-4 py-8';
+        const esc = escapeArticleText;
+        const sources = (data.sources || []).filter(x => /^https?:\/\//i.test(x.url || '')).map(x =>
+          '<li><a class="underline" target="_blank" rel="noopener noreferrer" href="' + esc(x.url) + '">' + esc(x.title || x.url) + '</a></li>').join('');
+        container.innerHTML = '<header class="text-center border-b border-ink pb-6 mb-8"><p class="font-mono text-xs">' + esc(data.category) + ' · ' + esc(data.date) + '</p><h1 class="font-serif text-3xl md:text-4xl font-bold my-4">' + esc(data.title) + '</h1><p>' + esc(data.summary) + '</p></header>' +
+          (data.body || []).map(p => '<section class="mb-6"><h2 class="font-serif text-2xl font-bold mb-3">' + esc(p.heading) + '</h2><p class="leading-relaxed">' + esc(p.text) + '</p></section>').join('') +
+          '<p class="text-sm mb-4">' + esc(data.editorNote) + '</p><ul class="list-disc pl-5 mb-4">' + sources + '</ul><p class="text-xs">' + esc(data.disclosure) + '</p>';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+        return;
+      }
 
       if (art.originalHtml) {
         state.currentArticleId = articleId;
@@ -1774,18 +1843,14 @@
       renderHero();
       renderArticlesGrid();
       renderTrendRadar();
+      loadTrendData();
+      loadEditorialArchive();
       updateScrapBadge();
       window.issue40ReceivePublished = function (payload) {
-        const feedArticles = payload.articles || [];
-        feedArticles.forEach(function (article) {
-          const existing = ARTICLES.findIndex(function (item) { return item.id === article.id; });
-          if (existing >= 0) ARTICLES[existing] = article;
-          else ARTICLES.push(article);
-        });
+        const feedArticles = Array.isArray(payload.articles) ? payload.articles : [];
+        selectedCoverId = payload.coverId ? 'drive-' + payload.coverId : null;
+        mergeArticles(feedArticles);
         setFeedSchema(feedArticles);
-        renderArticlesGrid();
-        const requestedArticleId = new URLSearchParams(window.location.search).get('article');
-        if (requestedArticleId) openArticle(requestedArticleId, false);
       };
       const publishedFeed = document.createElement('script');
       publishedFeed.src = 'https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec?feed=1&callback=issue40ReceivePublished';
