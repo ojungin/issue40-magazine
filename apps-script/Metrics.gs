@@ -72,7 +72,7 @@ function getIssue40Stats(token) {
 function subscribeIssue40(email, consent, website) {
   if (website) throw new Error('요청을 처리할 수 없습니다.');
   email = String(email || '').trim().toLowerCase();
-  if (!consent || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('이메일과 수집 동의를 확인해 주세요.');
+  if (!consent || /^[=+@-]/.test(email) || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('이메일과 수집 동의를 확인해 주세요.');
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const sh = issue40Sheet_('Mailing', ['email','registeredAt','status','consent']);
