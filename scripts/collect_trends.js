@@ -41,7 +41,7 @@ if (naverId && naverSecret) {
       const data = await json('https://openapi.naver.com/v1/datalab/search', {
         method:'POST', headers:{'Content-Type':'application/json','X-Naver-Client-Id':naverId,'X-Naver-Client-Secret':naverSecret},
         body:JSON.stringify({startDate:date(start),endDate:date(end),timeUnit:'date',
-          keywordGroups:terms.map(k => ({groupName:k,keywords:[k]})),ages:['7','8'],device:'',gender:''})
+          keywordGroups:terms.map(k => ({groupName:k,keywords:[k]})),ages:['7','8']})
       });
       for (const result of data.results || []) {
         if (!batch.includes(result.title)) continue;
@@ -63,7 +63,7 @@ const ytKey = process.env.YOUTUBE_API_KEY;
 if (ytKey) {
   try {
     const params = new URLSearchParams({part:'snippet',type:'video',regionCode:'KR',relevanceLanguage:'ko',
-      q:'40대 남자 패션',publishedAfter:new Date(boundary - 14*DAY).toISOString(),
+      q:'40대 남자 패션',videoCategoryId:'26',publishedAfter:new Date(boundary - 14*DAY).toISOString(),
       publishedBefore:new Date(boundary).toISOString(),order:'viewCount',maxResults:'50',key:ytKey});
     const data = await json('https://www.googleapis.com/youtube/v3/search?' + params);
     for (const video of data.items || []) {
@@ -107,7 +107,7 @@ const output = {week,updatedAt:new Date().toISOString(),period:date(start+7*DAY)
 await fs.mkdir('data',{recursive:true});
 await fs.writeFile('data/trends.json',JSON.stringify(output,null,2)+'\n');
 if (process.env.GITHUB_OUTPUT) {
-  const cacheable = sources.naver === '40대 검색지수' && sources.youtube === '관련 영상 제목' && sources.google !== '수집 실패';
+  const cacheable = !Object.values(sources).includes('수집 실패');
   await fs.appendFile(process.env.GITHUB_OUTPUT,'cacheable='+cacheable+'\n');
 }
 console.log('Trend sources:',sources,'keywords:',ranked.length);
