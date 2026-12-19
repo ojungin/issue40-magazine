@@ -230,7 +230,7 @@
   <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
     <!-- 1. HERO COVER STORY -->
-    <section id="hero-section" class="mb-10 pb-10 border-b border-ink">
+    <section id="hero-section" class="hidden mb-6 pb-4 border-b border-ink">
       <!-- Rendered via JS -->
     </section>
 
@@ -311,6 +311,8 @@
           <!-- Rendered via JS -->
         </div>
 
+        <nav id="archive-pages" aria-label="발행일별 기사 페이지" class="flex flex-wrap items-center gap-2 mt-6"></nav>
+
         <!-- Empty State -->
         <div id="empty-state" class="hidden border border-hairline bg-paper-dark/40 p-10 text-center">
           <p class="font-serif text-lg font-semibold text-ink mb-2">선택하신 조건에 맞는 기사가 아직 없습니다.</p>
@@ -353,21 +355,7 @@
           <p class="text-xs text-ink-muted leading-relaxed mb-4">
             한 주간 가장 반응이 좋았던 40대 체형별 코디 5선과 에디터의 미공개 쇼핑 리스트를 매주 일요일 오전 8시에 보내드립니다.
           </p>
-          <form id="newsletter-form" class="space-y-2.5">
-            <input
-              id="newsletter-email"
-              type="email"
-              required
-              placeholder="이메일 주소를 입력하세요"
-              class="w-full px-3 py-2.5 text-xs bg-paper border border-ink focus:outline-none focus:border-terracotta font-sans"
-            />
-            <button
-              type="submit"
-              class="w-full py-2.5 bg-ink text-paper font-mono text-xs tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-            >
-              무료 뉴스레터 구독하기 →
-            </button>
-          </form>
+          <iframe title="뉴스레터 구독 신청" loading="lazy" class="w-full" style="height:240px;border:0" src="https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec?action=subscribeForm"></iframe>
         </div>
 
       </aside>
@@ -402,6 +390,7 @@
       </div>
     </div>
 
+    <div id="reader-view-count" class="max-w-3xl mx-auto px-4 sm:px-6 pt-5 font-mono text-xs text-ink-muted" aria-live="polite"></div>
     <!-- Article Content Container -->
     <div id="reader-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <!-- Rendered via JS -->
@@ -964,80 +953,24 @@
     }
 
     function renderHero() {
-      const hero = ARTICLES.find((a) => a.id === selectedCoverId) || ARTICLES.find((a) => a.isHero) || ARTICLES[0];
-      if (!hero) return;
       const container = document.getElementById('hero-section');
-      const isScrapped = state.scraps.includes(hero.id);
-
-      container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          <!-- Left: Film Frame Cover Photo -->
-          <div class="lg:col-span-7 group cursor-pointer" onclick="openArticle('${hero.id}')">
-            <div class="border border-ink p-2 bg-paper">
-              <div class="film-frame aspect-[16/10] w-full">
-                <img
-                  src="${hero.image}"
-                  alt="${hero.title}"
-                  onerror="handleImageError(this, 'ISSUE 40 COVER STORY')"
-                  class="film-photo w-full h-full object-cover"
-                />
-                <div class="absolute top-3 left-3 z-10 flex items-center gap-2">
-                  <span class="px-2.5 py-1 bg-terracotta text-paper font-mono text-[10px] font-semibold tracking-widest uppercase">
-                    COVER STORY
-                  </span>
-                  <span class="px-2 py-1 bg-ink/85 text-paper font-mono text-[10px]">
-                    ${hero.publishTime} 발행
-                  </span>
-                </div>
-              </div>
-              <div class="pt-2 flex items-center justify-between text-[10px] font-mono text-ink-muted">
-                <span>${hero.filmCaption}</span>
-                <span>P.01</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Editorial Headline & CTA -->
-          <div class="lg:col-span-5 flex flex-col justify-center">
-            <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="font-mono text-[11px] font-semibold text-terracotta tracking-wider uppercase">${hero.category}</span>
-              <span class="text-hairline">·</span>
-              <span class="px-2 py-0.5 bg-forest/10 text-forest border border-forest/30 text-[11px] font-medium">${hero.fit}</span>
-              <span class="px-2 py-0.5 bg-terracotta/10 text-terracotta border border-terracotta/30 text-[11px] font-medium">${hero.tpo}</span>
-            </div>
-
-            <h2
-              onclick="openArticle('${hero.id}')"
-              class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-ink leading-snug hover:text-terracotta transition-colors cursor-pointer"
-            >
-              ${hero.title}
-            </h2>
-
-            <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed">
-              ${hero.summary}
-            </p>
-
-            <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onclick="openArticle('${hero.id}')"
-                class="px-5 py-2.5 bg-ink text-paper font-mono text-xs tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-              >
-                커버스토리 읽기 →
-              </button>
-              <button
-                type="button"
-                onclick="toggleScrap('${hero.id}')"
-                class="px-3.5 py-2.5 border border-ink font-mono text-xs transition-colors cursor-pointer ${
-                  isScrapped ? 'bg-forest text-paper border-forest' : 'text-ink hover:bg-paper-dark'
-                }"
-              >
-                ${isScrapped ? '★ 스크랩됨' : '☆ 스크랩'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
+      const hero = ARTICLES.find(a => a.id === selectedCoverId);
+      container.replaceChildren();
+      container.classList.toggle('hidden', !hero);
+      if (!hero) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'text-left w-full flex items-center gap-4';
+      const image = document.createElement('img');
+      image.src = hero.image;
+      image.alt = '';
+      image.className = 'w-24 h-20 object-cover';
+      const label = document.createElement('span');
+      label.className = 'font-serif text-lg font-bold';
+      label.textContent = '메인 커버 · ' + hero.title;
+      button.append(image, label);
+      button.onclick = () => openArticle(hero.id);
+      container.appendChild(button);
     }
 
     function getFilteredArticles() {
@@ -1056,8 +989,64 @@
       }).sort((a, b) => articleTimestamp(b) - articleTimestamp(a));
     }
 
+    let archivePage = 0;
+    let issue40Views = {};
+    const metricsUrl = 'https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec';
+    function dayNumber(timestamp) { return Math.floor((timestamp + 9 * 3600000) / 86400000); }
+    function archiveGroups() {
+      const dates = ARTICLES.map(a => dayNumber(articleTimestamp(a))).filter(n => n > 0);
+      const anchor = dates.length ? Math.max(...dates) : dayNumber(Date.now());
+      const base = Math.floor(Date.UTC(2024, 0, 1) / 86400000);
+      return {anchor: base + Math.floor((anchor - base) / 14) * 14 + 13};
+    }
+    function archiveLabel(day) { return new Date(day * 86400000).toISOString().slice(0,10).replaceAll('-', '.'); }
+    function renderArchivePages(periods, anchor) {
+      const nav = document.getElementById('archive-pages');
+      nav.replaceChildren();
+      if (periods.length < 2) return;
+      periods.forEach((period, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        const last = anchor - period * 14;
+        button.textContent = archiveLabel(last - 13) + ' ~ ' + archiveLabel(last);
+        button.className = 'border border-ink px-3 py-2 font-mono text-xs ' + (index === archivePage ? 'bg-ink text-paper' : 'text-ink');
+        if (index === archivePage) button.setAttribute('aria-current','page');
+        button.onclick = () => { archivePage = index; renderArticlesGrid(); document.getElementById('grid-section-title').scrollIntoView({behavior:'smooth'}); };
+        nav.appendChild(button);
+      });
+    }
+    function metricsRequest(params, callback) {
+      const script = document.createElement('script');
+      script.src = metricsUrl + '?' + new URLSearchParams({...params, callback}).toString();
+      script.onload = script.onerror = () => script.remove();
+      document.body.appendChild(script);
+    }
+    window.issue40CountsReceive = window.issue40MetricsReceive = function(payload) {
+      if (!payload || !payload.counts) return;
+      issue40Views = payload.counts;
+      document.querySelectorAll('[data-view-id]').forEach(el => {
+        el.textContent = '조회 ' + Number(issue40Views[el.dataset.viewId] || 0).toLocaleString('ko-KR');
+      });
+    };
+    function trackIssue40(key, title) {
+      let session;
+      try {
+        session = sessionStorage.getItem('issue40_visit');
+        if (!session) {
+          session = crypto.randomUUID();
+          sessionStorage.setItem('issue40_visit', session);
+        }
+      } catch (_) { return; }
+      metricsRequest({action:'track', key, title, session}, 'issue40MetricsReceive');
+    }
     function renderArticlesGrid() {
-      const filtered = getFilteredArticles();
+      const allFiltered = getFilteredArticles();
+      const {anchor} = archiveGroups();
+      const periodOf = a => Math.max(0, Math.floor((anchor - dayNumber(articleTimestamp(a))) / 14));
+      const periods = [...new Set(allFiltered.map(periodOf))].sort((a,b) => a-b);
+      if (archivePage >= periods.length) archivePage = 0;
+      const filtered = allFiltered.filter(a => periodOf(a) === periods[archivePage]);
+      renderArchivePages(periods, anchor);
       const grid = document.getElementById('articles-grid');
       const emptyState = document.getElementById('empty-state');
       const countEl = document.getElementById('filter-result-count');
@@ -1066,7 +1055,7 @@
       const keywordBanner = document.getElementById('active-keyword-banner');
       const keywordText = document.getElementById('active-keyword-text');
 
-      countEl.textContent = `총 ${filtered.length}편의 기사`;
+      countEl.textContent = `총 ${allFiltered.length}편의 기사`;
 
       const hasActiveFilter =
         state.activeCategory !== 'ALL' ||
@@ -1168,7 +1157,7 @@
                 >
                   READ ISSUE →
                 </a>
-                <span class="font-mono text-[10px] text-ink-muted">${art.readTime}</span>
+                <span class="font-mono text-[10px] text-ink-muted"><span data-view-id="${art.id}">조회 ${Number(issue40Views[art.id] || 0).toLocaleString("ko-KR")}</span></span>
               </div>
             </article>
           `;
@@ -1384,6 +1373,10 @@
     function openArticle(articleId, updateHistory = true) {
       const art = ARTICLES.find((a) => a.id === articleId);
       if (!art) return;
+      const viewCount = document.getElementById("reader-view-count");
+      viewCount.dataset.viewId = art.id;
+      viewCount.textContent = "조회 " + Number(issue40Views[art.id] || 0).toLocaleString("ko-KR");
+      trackIssue40(art.id, art.title);
       if (updateHistory) {
         const articleUrl = ISSUE40_SITE_URL + '?article=' + encodeURIComponent(articleId);
         history.pushState({ issue40ArticleId: articleId }, '', articleUrl);
@@ -1658,6 +1651,7 @@
     // 7. FILTER & INTERACTION HANDLERS
     // =========================================================================
     function setCategory(categoryId) {
+      archivePage = 0;
       state.activeCategory = categoryId;
       if (state.currentArticleId) {
         showHomeView();
@@ -1672,18 +1666,21 @@
     }
 
     function setFit(fit) {
+      archivePage = 0;
       state.activeFit = fit;
       renderFilterButtons();
       renderArticlesGrid();
     }
 
     function setTpo(tpo) {
+      archivePage = 0;
       state.activeTpo = tpo;
       renderFilterButtons();
       renderArticlesGrid();
     }
 
     function selectTrendKeyword(keyword) {
+      archivePage = 0;
       state.activeKeyword = state.activeKeyword === keyword ? null : keyword;
       renderTrendRadar();
       renderArticlesGrid();
@@ -1693,12 +1690,14 @@
     }
 
     function clearKeywordFilter() {
+      archivePage = 0;
       state.activeKeyword = null;
       renderTrendRadar();
       renderArticlesGrid();
     }
 
     function resetAllFilters() {
+      archivePage = 0;
       state.activeCategory = 'ALL';
       state.activeFit = '전체';
       state.activeTpo = '전체';
@@ -1815,6 +1814,8 @@
     document.addEventListener('DOMContentLoaded', () => {
       const today = document.getElementById('issue40-today');
       if (today) today.textContent = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).format(new Date());
+      metricsRequest({action:"counts"}, "issue40CountsReceive");
+      if (!new URLSearchParams(location.search).has("article")) trackIssue40("home", "홈페이지");
       renderCategoryTabs();
       renderFilterButtons();
       renderHero();
@@ -1845,15 +1846,6 @@
         if (e.target.id === 'scrap-modal') closeScrapModal();
       });
 
-      // Newsletter form binding
-      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const emailInput = document.getElementById('newsletter-email');
-        if (emailInput.value.trim()) {
-          showToast(`구독이 완료되었습니다! 일요일 아침 ${emailInput.value.trim()}로 찾아뵙겠습니다.`);
-          emailInput.value = '';
-        }
-      });
     });
   </script>
 </body>
