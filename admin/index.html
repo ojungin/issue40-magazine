@@ -6,13 +6,37 @@
   <meta name="robots" content="noindex,nofollow">
   <title>ISSUE 40 관리자</title>
   <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f3efe6}
-    .loading{position:fixed;inset:0;display:grid;place-items:center;color:#706b63;font:14px system-ui,sans-serif}
-    iframe{position:relative;display:block;width:100%;height:100%;min-height:100vh;border:0}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f3efe6;color:#292720;font-family:system-ui,sans-serif}
+    .admin-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px;background:#e8e2d6;border-bottom:1px solid #a79b87}
+    .admin-nav strong{margin-right:auto;font-size:15px}.admin-nav a{color:#292720;text-decoration:none;border:1px solid #817565;padding:8px 12px;border-radius:4px;font-size:14px;background:#fffaf1}
+    .admin-nav a[aria-current="page"]{background:#292720;color:#fffaf1}
+    .workspace{position:relative;height:calc(100dvh - var(--nav-height, 62px));min-height:400px}
+    .loading{position:absolute;inset:0;display:grid;place-items:center;color:#706b63;font-size:14px}
+    iframe{position:relative;display:block;width:100%;height:100%;border:0}
   </style>
 </head>
 <body>
-  <div class="loading" id="loading">관리자 페이지를 불러오는 중입니다…</div>
-  <iframe title="ISSUE 40 관리자" src="https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec" onload="document.getElementById('loading').remove()"></iframe>
+  <nav class="admin-nav" aria-label="관리자 메뉴">
+    <strong>ISSUE 40 관리자</strong>
+    <a href="./" data-section="articles">기사 관리</a>
+    <a href="?section=stats" data-section="stats">접속 통계</a>
+    <a href="?section=mailing" data-section="mailing">메일링 관리</a>
+  </nav>
+  <div class="workspace">
+    <div class="loading" id="loading">관리자 페이지를 불러오는 중입니다…</div>
+    <iframe title="ISSUE 40 관리자" id="admin-frame"></iframe>
+  </div>
+  <script>
+    const section = new URLSearchParams(location.search).get('section');
+    const active = section === 'stats' || section === 'mailing' ? section : 'articles';
+    document.querySelector('[data-section="' + active + '"]').setAttribute('aria-current','page');
+    const nav = document.querySelector('.admin-nav');
+    const resize = () => document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+    resize();
+    new ResizeObserver(resize).observe(nav);
+    const frame = document.getElementById('admin-frame');
+    frame.onload = () => document.getElementById('loading')?.remove();
+    frame.src = 'https://script.google.com/macros/s/AKfycbzDmIHD1-pE6GMrG0PvY-VK2DcpECmkbBmL9hWfJdnw4F7d4942CPDRW_7I8BlIfyt_/exec' + (active === 'articles' ? '' : '?section=' + active);
+  </script>
 </body>
 </html>
