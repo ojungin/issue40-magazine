@@ -37,7 +37,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data/trends.json
-          key: issue40-trends-${{ steps.week.outputs.week }}-${{ steps.week.outputs.flags }}
+          key: issue40-trends-v2-${{ steps.week.outputs.week }}-${{ steps.week.outputs.flags }}
       - name: Collect weekly fashion trends
         id: collect
         if: steps.trend-cache.outputs.cache-hit != 'true'
@@ -51,7 +51,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: data/trends.json
-          key: issue40-trends-${{ steps.week.outputs.week }}-${{ steps.week.outputs.flags }}
+          key: issue40-trends-v2-${{ steps.week.outputs.week }}-${{ steps.week.outputs.flags }}
       - name: Build article pages and SEO files
         run: node scripts/build_site.js
       - uses: actions/upload-pages-artifact@v3
