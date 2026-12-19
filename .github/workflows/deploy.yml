@@ -22,13 +22,22 @@ jobs:
           node-version: "22"
       - name: Identify Saturday reporting week
         id: week
-        run: echo "week=$(node scripts/collect_trends.js --week-key)" >> "$GITHUB_OUTPUT"
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          echo "week=$(node scripts/collect_trends.js --week-key)" >> "$GITHUB_OUTPUT"
+          flags=""
+          if [[ -n "$NAVER_CLIENT_ID" && -n "$NAVER_CLIENT_SECRET" ]]; then flags="n"; fi
+          if [[ -n "$YOUTUBE_API_KEY" ]]; then flags="${flags}y"; fi
+          echo "flags=signals-${flags:-public}" >> "$GITHUB_OUTPUT"
       - name: Restore weekly trend snapshot
         id: trend-cache
         uses: actions/cache/restore@v4
         with:
           path: data/trends.json
-          key: issue40-trends-${{ steps.week.outputs.week }}
+          key: issue40-trends-${{ steps.week.outputs.week }}-${{ steps.week.outputs.flags }}
       - name: Collect weekly fashion trends
         id: collect
         if: steps.trend-cache.outputs.cache-hit != 'true'
@@ -42,7 +51,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: data/trends.json
-          key: issue40-trends-${{ steps.week.outputs.week }}
+          key: issue40-trends-${{ steps.week.outputs.week }}-${{ steps.week.outputs.flags }}
       - name: Build article pages and SEO files
         run: node scripts/build_site.js
       - uses: actions/upload-pages-artifact@v3
